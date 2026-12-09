@@ -59,6 +59,14 @@
     slot.querySelector('.or-logout').addEventListener('click', logout);
   }
 
+  // Logged-in visitors keep each "Discuss Your Business" button's own destination;
+  // guests keep the login link written in the page.
+  function restoreMemberLinks() {
+    document.querySelectorAll('a[data-member-href]').forEach(function (a) {
+      a.setAttribute('href', a.getAttribute('data-member-href'));
+    });
+  }
+
   // Fill any [data-user="name|email|since|initials|first"] placeholders on the page.
   function fillPage(user) {
     var since = new Date(user.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
@@ -80,7 +88,7 @@
       var user = data && data.user;
       if (!user && protectedPage) { window.location.replace('/login.html?next=' + encodeURIComponent(location.pathname)); return; }
       if (slot) { user ? renderUser(slot, user) : renderGuest(slot); }
-      if (user) fillPage(user);
+      if (user) { fillPage(user); restoreMemberLinks(); }
     });
 
   // Pages restored from the back/forward cache after logout must re-check the session.

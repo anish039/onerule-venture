@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /account
+Disallow: /discover
+Disallow: /enquiry
 
 Sitemap: https://oneruleventure.com/sitemap.xml

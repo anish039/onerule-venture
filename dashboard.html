@@ -1,218 +1,68 @@
 <!DOCTYPE html>
-<!-- OneRule Venture — dashboard.html (Business Owner Dashboard) -->
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard – OneRule Venture</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard | OneRule Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/auth.css" />
+<link rel="stylesheet" href="/assets/enquiry.css" />
 </head>
-<body>
+<body class="or-app" data-protected>
 
-<div id="loading-screen" class="loading-screen" aria-hidden="true">
-  <div class="loading-logo">
-    <div class="nav-logo-icon"><i class="fas fa-bolt"></i></div>
-    OneRule Venture
+<header class="or-header">
+  <div class="or-wrap">
+    <a href="/" class="or-brand" aria-label="OneRule Venture home">
+      <span class="or-logo">
+        <svg viewBox="0 0 118 84" fill="none"><path d="M18 34a41 33 0 0 1 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M28 34a31 24 0 0 1 62 0" stroke="#1590d4" stroke-width="4"/><path d="M18 52a41 31 0 0 0 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M30 56a29 20 0 0 0 58 0" stroke="#1590d4" stroke-width="3.5"/></svg>
+        <span class="or-logo-text"><b>ONE RULE</b><small>Your Business Matters</small></span>
+      </span>
+      <span class="or-brand-sep"></span>
+      <span class="or-brand-name">Venture</span>
+    </a>
+    <nav class="or-header-links">
+      <a href="/">Home</a>
+      <a href="/dashboard.html" class="active">Dashboard</a>
+      <a href="/account.html">My Account</a>
+      <div class="or-auth" data-auth-slot></div>
+    </nav>
   </div>
-  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
-</div>
+</header>
 
-<div class="dashboard-layout">
-
-  <!-- ── Sidebar ── -->
-  <aside class="dashboard-sidebar" role="navigation" aria-label="Dashboard navigation">
-    <div class="sidebar-logo">
-      <div class="sidebar-logo-icon"><i class="fas fa-bolt"></i></div>
-      OneRule
+<main class="or-page">
+  <div class="or-wrap">
+    <div class="or-page-head">
+      <div class="or-eyebrow">Dashboard</div>
+      <h1>Welcome, <span data-user="first">there</span>.</h1>
+      <p>You're registered with OneRule — the first step of your journey is complete.</p>
     </div>
 
-    <div class="sidebar-section-label">Overview</div>
-    <div class="sidebar-nav">
-      <div class="sidebar-item active"><i class="fas fa-th-large"></i> Dashboard</div>
-      <div class="sidebar-item"><i class="fas fa-chart-line"></i> Revenue</div>
-      <div class="sidebar-item"><i class="fas fa-heartbeat"></i> Business Health</div>
-    </div>
-
-    <div class="sidebar-section-label">Intelligence</div>
-    <div class="sidebar-nav">
-      <div class="sidebar-item"><i class="fas fa-chart-bar"></i> Industry Trends</div>
-      <div class="sidebar-item"><i class="fas fa-newspaper"></i> Market News</div>
-      <div class="sidebar-item"><i class="fas fa-file-alt"></i> Reports</div>
-    </div>
-
-    <div class="sidebar-section-label">Tools</div>
-    <div class="sidebar-nav">
-      <a href="tools.html" class="sidebar-item"><i class="fas fa-calculator"></i> Business Tools</a>
-      <a href="startup-resources.html" class="sidebar-item"><i class="fas fa-seedling"></i> Resources</a>
-    </div>
-
-    <div class="sidebar-section-label">Account</div>
-    <div class="sidebar-nav">
-      <div class="sidebar-item"><i class="fas fa-cog"></i> Settings</div>
-      <div class="sidebar-item" onclick="window.location='index.html'"><i class="fas fa-sign-out-alt"></i> Exit Dashboard</div>
-    </div>
-  </aside>
-
-  <!-- ── Main Content ── -->
-  <main class="dashboard-main">
-
-    <!-- Header -->
-    <div class="dashboard-header">
-      <div>
-        <h2>Good morning, 👋</h2>
-        <p class="text-muted">Here's what's happening with your business today — May 9, 2025</p>
+    <div class="or-grid">
+      <div class="or-panel" data-enquiry-panel>
+        <div class="ibox"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>Discuss your business</h3>
+        <p>Tell us about your product and stage so we can match your inspiration with the right customer segments.</p>
+        <a class="or-link" href="/discover.html">Get started <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="dash-actions">
-        <button class="theme-toggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
-        <button class="btn btn-outline btn-sm"><i class="fas fa-download"></i> Export</button>
-        <button class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> New Report</button>
+      <div class="or-panel">
+        <div class="ibox"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></div>
+        <h3>Your roadmap</h3>
+        <p>See how we'll take you from research and ICP to validation, USP and MVP.</p>
+        <a class="or-link" href="/#roadmap">View roadmap <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="or-panel">
+        <div class="ibox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
+        <h3>My account</h3>
+        <p>Signed in as <b data-user="email"></b>.</p>
+        <a class="or-link" href="/account.html">Account details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
+  </div>
+</main>
 
-    <!-- Alert -->
-    <div class="alert-strip">
-      <i class="fas fa-exclamation-triangle"></i>
-      <div>
-        <strong>Risk Alert:</strong> Accounts receivable aging > 60 days has increased by 18% this month. Consider reviewing payment terms.
-        <a href="#" style="color:var(--color-warning);font-weight:600;margin-left:8px">Review →</a>
-      </div>
-    </div>
-
-    <!-- KPI Cards -->
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <div class="kpi-icon icon-blue"><i class="fas fa-rupee-sign"></i></div>
-          <span class="kpi-change kpi-up"><i class="fas fa-arrow-up"></i> +18.4%</span>
-        </div>
-        <div class="kpi-value">₹56.2L</div>
-        <div class="kpi-label">Monthly Revenue</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <div class="kpi-icon icon-green"><i class="fas fa-users"></i></div>
-          <span class="kpi-change kpi-up"><i class="fas fa-arrow-up"></i> +6.2%</span>
-        </div>
-        <div class="kpi-value">1,248</div>
-        <div class="kpi-label">Active Customers</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <div class="kpi-icon icon-amber"><i class="fas fa-percentage"></i></div>
-          <span class="kpi-change kpi-down"><i class="fas fa-arrow-down"></i> -2.1%</span>
-        </div>
-        <div class="kpi-value">38.5%</div>
-        <div class="kpi-label">Gross Margin</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <div class="kpi-icon icon-teal"><i class="fas fa-star"></i></div>
-          <span class="kpi-change kpi-up"><i class="fas fa-arrow-up"></i> +5pts</span>
-        </div>
-        <div class="kpi-value">76/100</div>
-        <div class="kpi-label">Business Health Score</div>
-      </div>
-    </div>
-
-    <!-- Revenue Chart + Score -->
-    <div class="dash-grid-2">
-      <div class="dash-card">
-        <div class="dash-card-header">
-          <h4>Revenue Trend</h4>
-          <div class="d-flex gap-12">
-            <button class="btn btn-ghost btn-sm" style="font-size:.75rem">Monthly</button>
-            <button class="btn btn-ghost btn-sm" style="font-size:.75rem">Quarterly</button>
-          </div>
-        </div>
-        <div style="height:220px;position:relative">
-          <canvas id="revenueChart"></canvas>
-        </div>
-      </div>
-
-      <div class="dash-card">
-        <div class="dash-card-header">
-          <h4>Business Health Score</h4>
-        </div>
-        <div class="score-ring-wrap">
-          <div class="score-ring">
-            <div class="score-inner">
-              <span class="score-number">76</span>
-              <span class="score-sub">/ 100</span>
-            </div>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
-          <div style="background:var(--color-surface);border-radius:10px;padding:12px;text-align:center">
-            <div style="font-size:.72rem;color:var(--color-text-muted);margin-bottom:4px">Operations</div>
-            <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--color-success)">82</div>
-          </div>
-          <div style="background:var(--color-surface);border-radius:10px;padding:12px;text-align:center">
-            <div style="font-size:.72rem;color:var(--color-text-muted);margin-bottom:4px">Finance</div>
-            <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--color-warning)">71</div>
-          </div>
-          <div style="background:var(--color-surface);border-radius:10px;padding:12px;text-align:center">
-            <div style="font-size:.72rem;color:var(--color-text-muted);margin-bottom:4px">Marketing</div>
-            <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--color-accent)">68</div>
-          </div>
-          <div style="background:var(--color-surface);border-radius:10px;padding:12px;text-align:center">
-            <div style="font-size:.72rem;color:var(--color-text-muted);margin-bottom:4px">Team</div>
-            <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--color-success)">88</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom row -->
-    <div class="dash-grid-2">
-      <!-- Sector Breakdown -->
-      <div class="dash-card">
-        <div class="dash-card-header">
-          <h4>Revenue by Sector</h4>
-        </div>
-        <div style="height:200px;position:relative">
-          <canvas id="sectorChart"></canvas>
-        </div>
-      </div>
-
-      <!-- Recent Insights -->
-      <div class="dash-card">
-        <div class="dash-card-header">
-          <h4>Recent Insights</h4>
-          <a href="services.html" style="font-size:.8rem;color:var(--color-accent);font-weight:600">View All</a>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <div class="insight-small" style="padding:14px 16px">
-            <div class="insight-small-icon icon-blue" style="width:36px;height:36px"><i class="fas fa-chart-line" style="font-size:.85rem"></i></div>
-            <div class="insight-small-text">
-              <h4 style="font-size:.85rem">Your sector grew 12% last quarter</h4>
-              <p style="font-size:.76rem">Logistics tech outperforms market average by 4.2 pp</p>
-            </div>
-          </div>
-          <div class="insight-small" style="padding:14px 16px">
-            <div class="insight-small-icon icon-amber" style="width:36px;height:36px"><i class="fas fa-bullseye" style="font-size:.85rem"></i></div>
-            <div class="insight-small-text">
-              <h4 style="font-size:.85rem">3 government schemes you qualify for</h4>
-              <p style="font-size:.76rem">MSME loan guarantee, PLI scheme, and Export promotion</p>
-            </div>
-          </div>
-          <div class="insight-small" style="padding:14px 16px">
-            <div class="insight-small-icon icon-green" style="width:36px;height:36px"><i class="fas fa-lightbulb" style="font-size:.85rem"></i></div>
-            <div class="insight-small-text">
-              <h4 style="font-size:.85rem">New opportunity: B2B fleet management SaaS</h4>
-              <p style="font-size:.76rem">TAM ₹2,400 Cr with only 3 direct competitors nationally</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </main>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="script.js"></script>
+<script src="/assets/auth.js" defer></script>
+<script src="/assets/dashboard.js" defer></script>
 </body>
 </html>

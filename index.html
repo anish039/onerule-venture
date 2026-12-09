@@ -1,486 +1,854 @@
 <!DOCTYPE html>
-<!-- OneRule Venture — index.html (Home Page) -->
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="OneRule Venture – Business intelligence, startup guidance, industry insights, and growth tools for entrepreneurs and business owners in India." />
-  <meta name="keywords" content="business intelligence, startup, entrepreneur, MSME, India, funding, government schemes" />
-  <meta property="og:title" content="OneRule Venture – Helping Entrepreneurs Build Smarter Businesses" />
-  <meta property="og:type" content="website" />
-  <title>OneRule Venture – Helping Entrepreneurs Build Smarter Businesses</title>
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OneRule Venture | Turn Your Product Into a Business Customers Want</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/auth.css" />
+<style>
+  :root{
+    --navy:#0d1b56;
+    --navy-2:#1a2a6c;
+    --blue:#1590d4;
+    --blue-dark:#0b78b8;
+    --sky:#e9f5fc;
+    --sky-2:#d4ecf9;
+    --line:#d9e6f2;
+    --text:#3b4560;
+    --muted:#5d6782;
+    --white:#fff;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(13,27,86,.06);
+    --serif:"Source Serif 4", Georgia, serif;
+    --sans:"Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --hand:"Caveat", cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{font-family:var(--sans);color:var(--text);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block}
+  .container{width:min(1280px,92%);margin-inline:auto}
+  .ico{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;border-radius:10px;padding:15px 28px;transition:.2s ease;cursor:pointer;border:1.5px solid transparent;white-space:nowrap}
+  .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(21,144,212,.25)}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-outline{border-color:var(--navy);color:var(--navy);background:#fff}
+  .btn-outline:hover{background:var(--navy);color:#fff}
+  .btn-white{background:#fff;color:var(--navy)}
+  .btn-white:hover{background:var(--sky)}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:96px}
+  .brand{display:flex;align-items:center;gap:20px}
+  .logo{position:relative;width:118px;height:84px;display:grid;place-items:center}
+  .logo svg{position:absolute;inset:0;width:100%;height:100%}
+  .logo-text{position:relative;text-align:center;line-height:1}
+  .logo-text b{display:block;font-family:var(--sans);font-weight:800;color:var(--navy);font-size:20px;letter-spacing:.3px;background:#fff;padding:0 3px}
+  .logo-text small{display:block;font-size:7.5px;color:var(--blue);font-weight:600;margin-top:3px;background:#fff}
+  .brand-sep{width:1px;height:44px;background:var(--line)}
+  .brand-name{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:26px}
+  .menu{display:flex;gap:52px;list-style:none}
+  .menu a{font-weight:500;color:var(--navy);font-size:17px;position:relative;padding:8px 0}
+  .menu a.active::after,.menu a:hover::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;border-radius:3px;background:var(--blue)}
+  .burger{display:none;background:none;border:0;cursor:pointer}
+  .burger svg{width:28px;height:28px;stroke:var(--navy);stroke-width:2;fill:none}
+
+  /* ---------- Section heads ---------- */
+  section{position:relative}
+  .pad{padding:110px 0}
+  .eyebrow{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--blue);font-weight:600;letter-spacing:2.5px;font-size:15px;text-transform:uppercase}
+  .eyebrow::before,.eyebrow::after{content:"";width:64px;height:1.5px;background:var(--blue)}
+  .eyebrow.left{justify-content:flex-start}
+  .eyebrow.left::before,.eyebrow.left::after{display:none}
+  h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:700;letter-spacing:-.5px}
+  .h2{font-size:clamp(34px,4vw,50px);line-height:1.12;text-align:center;margin-top:16px}
+  .sub{max-width:760px;margin:18px auto 0;text-align:center;font-size:18px;color:var(--muted)}
+  .sub strong{color:var(--navy)}
+  .swash{position:relative;white-space:nowrap}
+  .swash svg{position:absolute;left:5%;bottom:-12px;width:90%;height:14px}
+  .swash path{stroke:var(--blue);stroke-width:3;fill:none;stroke-linecap:round}
+
+  /* ---------- Hero ---------- */
+  .hero{overflow:hidden;background:linear-gradient(90deg,#fff 40%,#f5f8fb 100%)}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:30px;min-height:640px}
+  .hero .tag{color:var(--blue);letter-spacing:3px;font-weight:600;font-size:15px;text-transform:uppercase}
+  .hero h1{font-size:clamp(42px,5vw,66px);line-height:1.06;margin:22px 0 26px}
+  .hero h1 .swash svg{left:0;width:110%;bottom:-18px}
+  .hero p.lead{font-size:20px;color:var(--muted);max-width:560px;margin-top:40px}
+  .hero-ctas{display:flex;gap:30px;margin-top:40px;flex-wrap:wrap}
+  .hero-feats{display:flex;gap:0;margin-top:40px}
+  .hero-feats div{display:flex;align-items:center;gap:16px;padding:0 44px;border-left:1px solid var(--line);color:var(--navy);font-size:16px;line-height:1.35}
+  .hero-feats div:first-child{padding-left:0;border-left:0}
+  .hero-feats .ico{width:36px;height:36px}
+  .notebook-wrap{position:relative;padding:40px 0}
+  .notebook-wrap svg{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(13,27,86,.15))}
+
+  /* ---------- Card grids (shared) ---------- */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 34px 30px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(13,27,86,.1)}
+  .card-top{display:flex;gap:30px}
+  .ibox{flex:0 0 78px;height:78px;border-radius:14px;background:var(--sky);display:grid;place-items:center}
+  .ibox .ico{width:38px;height:38px}
+  .card h3{font-size:27px;margin-bottom:8px}
+  .card h3 .n{font-size:24px;margin-right:6px}
+  .card p{font-size:16.5px}
+  .card p b{color:var(--navy);font-weight:600}
+  .card hr{border:0;border-top:1px solid var(--line);margin:22px 0 20px 108px}
+  .card-bottom{display:flex;gap:30px;align-items:flex-start}
+  .card-bottom .ib{flex:0 0 78px;display:grid;place-items:center}
+  .pill{display:inline-block;background:var(--sky-2);color:var(--blue-dark);font-weight:600;font-size:15px;border-radius:7px;padding:3px 12px;margin-bottom:6px}
+  .pill.sm{font-size:12.5px;padding:3px 10px}
+  .quote-band{margin-top:48px;background:var(--sky);border-radius:var(--radius);padding:38px;display:flex;justify-content:center;align-items:center;gap:36px}
+  .quote-band .q{font-family:var(--serif);color:var(--blue);font-size:72px;line-height:.6;padding-right:36px;border-right:1px solid #b9d6ea;height:70px;padding-top:22px}
+  .quote-band blockquote{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--navy);font-size:clamp(24px,2.6vw,36px);line-height:1.2}
+  .help-band{margin-top:44px;background:linear-gradient(90deg,#eef7fd,#e3f1fb);border-radius:var(--radius);padding:30px 44px;display:flex;align-items:center;gap:40px}
+  .help-band .mt{flex:0 0 220px;border-right:1px solid #b9d6ea;padding-right:30px}
+  .help-band h3{font-size:32px}
+  .help-band p{font-size:18px;margin-top:4px}
+  .help-band .btn{margin-left:auto}
+  .bg-soft{background:linear-gradient(180deg,#fbfdff,#f4f9fd)}
+
+  /* ---------- Process ---------- */
+  .process{background:#fff}
+  .steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px;counter-reset:s}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+  .step-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .step .num{font-family:var(--serif);font-weight:700;font-size:44px;color:var(--sky-2);line-height:1;-webkit-text-stroke:1.2px var(--blue)}
+  .step h3{font-size:24px;margin-bottom:8px}
+  .step p{font-size:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:13px;font-weight:600;color:var(--blue-dark);background:var(--sky);border:1px solid var(--sky-2);border-radius:999px;padding:5px 12px}
+  .step.wide{grid-column:span 1}
+  .loop{margin-top:40px;border-radius:var(--radius);border:1.5px dashed #9fcbe8;background:var(--sky);padding:30px 40px;display:flex;align-items:center;gap:36px}
+  .loop h3{font-size:26px}
+  .loop p{font-size:16px;margin-top:4px}
+  .loop-flow{margin-left:auto;display:flex;align-items:center;gap:14px}
+  .loop-flow span{background:#fff;border:1px solid var(--line);color:var(--navy);font-family:var(--serif);font-weight:700;font-size:20px;border-radius:10px;padding:12px 22px;box-shadow:var(--shadow)}
+  .loop-flow svg{width:26px;height:26px;stroke:var(--blue);stroke-width:2;fill:none}
+
+  /* ---------- Services ---------- */
+  .services{background:linear-gradient(180deg,#f4f9fd,#fff)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:38px 34px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .svc:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(13,27,86,.12)}
+  .svc::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--blue),#62c1f0)}
+  .svc .ibox{width:78px;margin-bottom:24px}
+  .svc .no{position:absolute;top:30px;right:32px;font-family:var(--serif);font-size:56px;font-weight:700;color:#eef5fb;line-height:1}
+  .svc h3{font-size:28px;line-height:1.15}
+  .svc .desc{margin-top:12px;font-size:16.5px;color:var(--muted)}
+  .svc ul{list-style:none;margin:26px 0 30px;padding-top:24px;border-top:1px solid var(--line);display:grid;gap:14px}
+  .svc li{display:flex;gap:12px;font-size:15.5px;color:var(--text)}
+  .svc li svg{flex:0 0 20px;height:20px;margin-top:2px;stroke:var(--blue);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .svc li b{color:var(--navy);font-weight:600}
+  .svc .out{margin-top:auto;background:var(--sky);border-radius:10px;padding:14px 16px;font-size:14.5px}
+  .svc .out b{color:var(--navy)}
+  .svc .link{margin-top:22px;color:var(--blue);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+  .svc .link svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+
+  /* ---------- Roadmap ---------- */
+  .roadmap{background:#fff}
+  .rm-box{background:linear-gradient(120deg,var(--navy) 0%,#13308a 100%);border-radius:24px;padding:70px 64px;display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center;position:relative;overflow:hidden;color:#cfe0f5}
+  .rm-box::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:70px solid rgba(98,193,240,.08);right:-160px;top:-200px}
+  .rm-box .eyebrow{color:#7cc8f2}
+  .rm-box h2{color:#fff;font-size:clamp(32px,3.6vw,46px);line-height:1.12;margin:16px 0 18px}
+  .rm-box p{font-size:18px}
+  .rm-box .btn{margin-top:34px}
+  .rm-note{margin-top:22px;font-size:14px;color:#9fb6d8;display:flex;gap:18px;flex-wrap:wrap}
+  .rm-note span{display:inline-flex;align-items:center;gap:6px}
+  .rm-note svg{width:16px;height:16px;stroke:#62c1f0;stroke-width:2.2;fill:none}
+  .timeline{position:relative;z-index:1;display:grid;gap:16px}
+  .tl{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 22px}
+  .tl .wk{font-size:12.5px;font-weight:700;letter-spacing:1.5px;color:#7cc8f2;text-transform:uppercase}
+  .tl h4{color:#fff;font-family:var(--serif);font-size:20px;font-weight:700}
+  .tl small{display:block;color:#a9bddb;font-size:14px;margin-top:2px}
+  .tl .st{font-size:12px;font-weight:600;border-radius:999px;padding:5px 12px;background:rgba(98,193,240,.18);color:#9ad8f7}
+  .tl.on{background:#fff;border-color:#fff}
+  .tl.on h4{color:var(--navy)}
+  .tl.on small{color:var(--muted)}
+  .tl.on .wk{color:var(--blue)}
+  .tl.on .st{background:var(--blue);color:#fff}
+  .bar{grid-column:1/-1;height:6px;background:var(--sky);border-radius:6px;overflow:hidden;margin-top:2px}
+  .bar i{display:block;height:100%;width:38%;background:linear-gradient(90deg,var(--blue),#62c1f0);border-radius:6px}
+
+  /* ---------- Why OneRule ---------- */
+  .why{background:linear-gradient(180deg,#fbfdff,#f1f8fd)}
+  .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+  .why h2{font-size:clamp(36px,4.2vw,54px);line-height:1.08;margin-top:16px}
+  .why .lede{font-size:18px;color:var(--muted);margin-top:22px;max-width:520px}
+  .compare{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .compare div{padding:22px 24px}
+  .compare div:first-child{background:#fafbfd;border-right:1px solid var(--line)}
+  .compare h5{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:12px}
+  .compare div:first-child h5{color:#9aa3b8}
+  .compare div:last-child h5{color:var(--blue)}
+  .compare li{list-style:none;font-size:15px;padding:5px 0;display:flex;gap:10px;align-items:center}
+  .compare div:first-child li{color:#8a93a8;text-decoration:line-through;text-decoration-color:#c5cbd8}
+  .compare div:last-child li{color:var(--navy);font-weight:500}
+  .compare svg{width:16px;height:16px;flex:0 0 16px;stroke-width:2.4;fill:none;stroke-linecap:round}
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .pillar{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+  .pillar .ibox{width:64px;height:64px;flex:none;margin-bottom:18px}
+  .pillar .ibox .ico{width:30px;height:30px}
+  .pillar h3{font-size:22px;margin-bottom:8px}
+  .pillar p{font-size:15.5px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .stats div{padding:30px;text-align:center;border-left:1px solid var(--line)}
+  .stats div:first-child{border-left:0}
+  .stats b{display:block;font-family:var(--serif);font-size:42px;color:var(--navy);line-height:1}
+  .stats span{font-size:15px;color:var(--muted);display:block;margin-top:8px}
+
+  /* ---------- Final CTA ---------- */
+  .cta{padding:110px 0 60px}
+  .cta-box{background:var(--blue);background:linear-gradient(110deg,#1590d4 0%,#1078c0 100%);border-radius:24px;padding:72px 64px;display:flex;align-items:center;gap:50px;color:#e6f4fd;position:relative;overflow:hidden}
+  .cta-box::before,.cta-box::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.15)}
+  .cta-box::before{width:420px;height:420px;right:-120px;bottom:-220px}
+  .cta-box::after{width:280px;height:280px;right:-60px;bottom:-150px}
+  .cta-box .mtn{flex:0 0 220px}
+  .cta-box h2{color:#fff;font-size:clamp(32px,3.8vw,48px);line-height:1.1}
+  .cta-box p{font-size:18px;margin-top:12px;max-width:560px}
+  .cta-actions{margin-left:auto;display:flex;flex-direction:column;gap:14px;align-items:flex-end;position:relative;z-index:1}
+  .cta-actions small{font-size:14px;color:#cfe9fa}
+
+  /* ---------- Vision ---------- */
+  .vision{padding:70px 0 110px}
+  .vision-box{background:var(--sky);border-radius:24px;padding:72px 64px;position:relative;overflow:hidden;text-align:center}
+  .vision-box::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:40px solid rgba(21,144,212,.08);right:-90px;bottom:-140px}
+  .vision-box::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;border:30px solid rgba(21,144,212,.06);left:-70px;top:-90px}
+  .vision-box h2{font-size:clamp(30px,3.8vw,50px);line-height:1.18;max-width:1000px;margin:20px auto 0}
+  .vision-box h2 .swash svg{bottom:-10px}
+  .vision-sub{max-width:760px;margin:30px auto 0;font-size:18px;color:var(--muted)}
+  .vision-tri{display:flex;justify-content:center;gap:0;margin-top:44px;flex-wrap:wrap}
+  .vision-tri div{padding:0 40px;border-left:1px solid #b9d6ea;text-align:left;display:flex;align-items:center;gap:14px;color:var(--navy);font-weight:500}
+  .vision-tri div:first-child{border-left:0}
+
+  /* ---------- Newsletter ---------- */
+  .news{padding:0 0 110px}
+  .news-box{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;border:1px solid var(--line);border-radius:24px;padding:56px 60px;background:#fff;box-shadow:var(--shadow)}
+  .news h2{font-size:clamp(30px,3.2vw,42px);line-height:1.12;margin-top:14px}
+  .news p{font-size:17px;color:var(--muted);margin-top:14px}
+  .news-list{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:15px;color:var(--navy);font-weight:500}
+  .news-list span{display:inline-flex;gap:8px;align-items:center}
+  .news-list svg{width:18px;height:18px;stroke:var(--blue);stroke-width:2.2;fill:none;stroke-linecap:round}
+  form.sub-form{display:flex;flex-direction:column;gap:14px}
+  .field{display:flex;gap:12px}
+  .field input{flex:1;font:inherit;font-size:16px;padding:16px 18px;border:1.5px solid var(--line);border-radius:10px;outline:none;color:var(--navy);transition:border .2s}
+  .field input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(21,144,212,.12)}
+  .form-note{font-size:13.5px;color:var(--muted)}
+  .form-ok{display:none;background:var(--sky);color:var(--navy);border-radius:10px;padding:14px 16px;font-weight:500}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy);color:#a9bbdc;padding:80px 0 0;position:relative;overflow:hidden}
+  footer::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:60px solid rgba(98,193,240,.05);right:-150px;top:-160px}
+  .f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:40px;position:relative;z-index:1}
+  .f-brand .logo-text b,.f-brand .logo-text small{background:var(--navy)}
+  .f-brand .logo-text b{color:#fff}
+  .f-brand .brand-name{color:#fff}
+  .f-brand .brand-sep{background:rgba(255,255,255,.2)}
+  .f-brand p{margin-top:22px;font-size:15px;max-width:330px}
+  .social{display:flex;gap:12px;margin-top:24px}
+  .social a{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;transition:.2s}
+  .social a:hover{background:var(--blue);border-color:var(--blue)}
+  .social svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  footer h6{color:#fff;font-size:15px;font-weight:600;margin-bottom:18px;letter-spacing:.3px}
+  footer ul{list-style:none;display:grid;gap:11px;font-size:15px}
+  footer ul a:hover{color:#fff}
+  .f-contact li{display:flex;gap:10px;align-items:flex-start}
+  .f-contact svg{width:18px;height:18px;flex:0 0 18px;margin-top:2px;stroke:#62c1f0;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .f-bottom{margin-top:64px;border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:flex;justify-content:space-between;font-size:14px;position:relative;z-index:1;flex-wrap:wrap;gap:12px}
+  .f-bottom nav{display:flex;gap:24px}
+  .f-bottom a:hover{color:#fff}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  .menu a{white-space:nowrap}
+  @media (max-width:1280px){ .menu{gap:30px} .brand-name{font-size:22px} }
+  @media (max-width:1150px){
+    .menu{gap:22px}
+    .menu a{font-size:15.5px}
+    .hero-grid{grid-template-columns:1fr}
+    .notebook-wrap{max-width:720px;margin:0 auto}
+    .steps,.svc-grid{grid-template-columns:1fr 1fr}
+    .rm-box,.why-grid,.news-box{grid-template-columns:1fr}
+    .f-grid{grid-template-columns:1fr 1fr 1fr}
+    .f-brand{grid-column:1/-1}
+    .cta-box{flex-wrap:wrap}
+    .cta-actions{margin-left:0;align-items:flex-start}
+    .cta-box .mtn{display:none}
+  }
+  @media (max-width:1100px){
+    .menu,.nav>.btn{display:none}
+    .burger{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:96px;left:0;right:0;background:#fff;padding:20px 4%;gap:14px;border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:860px){
+    .menu,.nav>.btn{display:none}
+    .burger{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:96px;left:0;right:0;background:#fff;padding:20px 4%;gap:14px;border-bottom:1px solid var(--line)}
+    .grid-2,.steps,.svc-grid,.pillars{grid-template-columns:1fr}
+    .hero-feats{flex-direction:column;gap:16px}
+    .hero-feats div{border-left:0;padding:0}
+    .loop,.help-band{flex-direction:column;align-items:flex-start}
+    .loop-flow,.help-band .btn{margin-left:0}
+    .help-band .mt{display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .stats div:nth-child(3){border-left:0}
+    .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+    .card hr{margin-left:0}
+    .rm-box,.cta-box,.vision-box,.news-box{padding:44px 26px}
+    .field{flex-direction:column}
+    .f-grid{grid-template-columns:1fr 1fr}
+    .quote-band .q{display:none}
+    .compare{grid-template-columns:1fr}
+    .compare div:first-child{border-right:0;border-bottom:1px solid var(--line)}
+    .vision-tri div{border-left:0;padding:8px 16px}
+  }
+</style>
 </head>
 <body>
 
-<!-- Loading Screen -->
-<div id="loading-screen" class="loading-screen" aria-hidden="true">
-  <div class="loading-logo">
-    <div class="nav-logo-icon"><img src="logo.png" alt="One Rule Logo"></div>
-    OneRule Venture
-  </div>
-  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
-</div>
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="14" cy="10" r="6"/><path d="M9.7 14.3L3.5 20.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></symbol>
+    <symbol id="i-growth" viewBox="0 0 24 24"><path d="M4 20h17"/><rect x="5" y="14" width="3" height="5"/><rect x="10" y="11" width="3" height="8"/><rect x="15" y="8" width="3" height="11"/><path d="M4 11l5-4 4 2 7-6M16 3h4v4"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 15h6M9 9h2"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="13" width="2.5" height="6"/><rect x="9.5" y="10" width="2.5" height="9"/><rect x="14" y="7" width="2.5" height="12"/><rect x="18.5" y="4" width="2.5" height="15"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 12l7-7M16 5h3v3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M6 20v-1.5A4.5 4.5 0 0 1 10.5 14h3a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="5" cy="9.5" r="2.3"/><circle cx="19" cy="9.5" r="2.3"/><path d="M2 18v-1a3 3 0 0 1 3-3M22 18v-1a3 3 0 0 0-3-3"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.4 1.4 0 0 0 1.2 2h12.6a1.4 1.4 0 0 0 1.2-2L14 9V3"/><path d="M7 15h10"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M19 8v6M16 11h6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2M20 20l-4-4"/></symbol>
+    <symbol id="i-idcard" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0M15 10h3M15 13h3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 3v5h5M4 13a8 8 0 0 0 14.5 4.5L20 16M20 21v-5h-5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M2 12l4-4 4 1 3-2 3 1 6 4"/><path d="M6 8v6l5 5c.8.8 2 .8 2.8 0l4.7-4.7c.8-.8.8-2 0-2.8L15 8"/><path d="M10 15l2 2M12 13l2 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></symbol>
+    <symbol id="i-xsoc" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 220 70"><path d="M5 65l40-30 18 12 32-30 22 16 30-24 40 28 28 28z" fill="#cfe7f7" stroke="#62c1f0" stroke-width="2"/><path d="M137 9v-8M137 1l16 4-16 4" stroke="#1590d4" stroke-width="2.5" fill="#62c1f0"/></symbol>
+  </defs>
+</svg>
 
-<!-- ══════════════════ NAVBAR ══════════════════ -->
-<header class="navbar" role="banner">
-  <div class="navbar-inner">
-    <!-- Logo -->
-   <a href="index.html" class="nav-logo" aria-label="OneRule Venture Home">
-      <div class="nav-logo-icon"><i class="fas fa-bolt"></i></div>
-      OneRule Venture
+<!-- ====================== HEADER ====================== -->
+<header>
+  <div class="container nav">
+    <a href="#home" class="brand" aria-label="OneRule Venture home">
+      <span class="logo">
+        <svg viewBox="0 0 118 84" fill="none"><path d="M18 34a41 33 0 0 1 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M28 34a31 24 0 0 1 62 0" stroke="#1590d4" stroke-width="4"/><path d="M18 52a41 31 0 0 0 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M30 56a29 20 0 0 0 58 0" stroke="#1590d4" stroke-width="3.5"/></svg>
+        <span class="logo-text"><b>ONE RULE</b><small>Your Business Matters</small></span>
+      </span>
+      <span class="brand-sep"></span>
+      <span class="brand-name">Venture</span>
     </a>
-    <!-- Center Links -->
-    <nav class="nav-links" role="navigation" aria-label="Main navigation">
-      <a href="index.html" class="active">Home</a>
-      <a href="services.html">Services</a>
-      <a href="tools.html">Tools</a>
-      <a href="about.html">About</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <!-- Right actions -->
-    <div class="nav-actions">
-      <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
-      <a href="dashboard.html" class="btn btn-outline btn-sm">Login</a>
-      <a href="dashboard.html" class="nav-profile" aria-label="Profile"><i class="fas fa-user"></i></a>
+    <ul class="menu" id="menu">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#process">Our Process</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why OneRule</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+    <div class="or-nav-actions">
+    <a href="#contact" class="btn btn-primary">Discuss Your Business <svg><use href="#i-arrow"/></svg></a>
+    <div class="or-auth" data-auth-slot><a class="or-login" href="login.html" title="Log in / Sign up"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span class="or-login-text">Log in / Sign up</span></a></div>
     </div>
-    <button class="hamburger" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="burger" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')"><svg><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<!-- Mobile Nav -->
-<nav class="mobile-nav" aria-label="Mobile navigation">
-  <a href="index.html">Home</a>
-  <a href="services.html">Services</a>
-  <a href="tools.html">Tools</a>
-  <a href="about.html">About</a>
-  <a href="pricing.html">Pricing</a>
-  <a href="contact.html">Contact</a>
-  <a href="dashboard.html">Login / Dashboard</a>
-</nav>
-
 <main>
+<!-- ====================== HERO ====================== -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="tag">Business Consultancy &nbsp;•&nbsp; Product Validation</div>
+      <h1>Turn Your Product Into a Business Customers <span class="swash">Want.<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 10C60 2 140 2 197 6"/></svg></span></h1>
+      <p class="lead">We help early-stage businesses identify the right customers, validate their products through real-world feedback, and build a foundation for sustainable growth.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Find Your First Customers <svg><use href="#i-arrow"/></svg></a>
+        <a href="#process" class="btn btn-outline">Explore Our Approach</a>
+      </div>
+      <div class="hero-feats">
+        <div><svg class="ico"><use href="#i-search"/></svg>Customer<br>Research</div>
+        <div><svg class="ico"><use href="#i-layers"/></svg>Product<br>Validation</div>
+        <div><svg class="ico"><use href="#i-growth"/></svg>Sustainable<br>Growth</div>
+      </div>
+    </div>
 
-<!-- ══════════════════ HERO ══════════════════ -->
-<section class="hero" aria-labelledby="hero-headline">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-grid-overlay" aria-hidden="true"></div>
+    <div class="notebook-wrap" aria-hidden="true">
+      <svg viewBox="0 0 760 560" font-family="Caveat, cursive">
+        <g transform="rotate(-6 380 280)">
+          <rect x="40" y="70" width="680" height="440" rx="18" fill="#b98a58"/>
+          <path d="M60 78 Q200 60 380 92 L380 498 Q200 470 60 492z" fill="#fff" stroke="#ece6dc"/>
+          <path d="M700 78 Q560 60 380 92 L380 498 Q560 470 700 492z" fill="#fff" stroke="#ece6dc"/>
+          <path d="M380 92 L380 498" stroke="#e2dccf" stroke-width="3"/>
+          <!-- left page -->
+          <g fill="#1d3f9a" font-size="25">
+            <text x="105" y="140" transform="rotate(-6 105 140)">Target Customer Profile</text>
+            <path d="M105 150 L300 128" stroke="#1590d4" stroke-width="2.5"/>
+            <circle cx="135" cy="200" r="18" fill="none" stroke="#1d3f9a" stroke-width="2.2"/>
+            <path d="M108 250 q27 -30 54 0 v12 h-54z" fill="#bfe4f8" stroke="#1d3f9a" stroke-width="2.2"/>
+            <text x="190" y="190" font-size="21">• Who they are?</text>
+            <text x="190" y="218" font-size="21">• What they need?</text>
+            <text x="190" y="246" font-size="21">• What problems</text>
+            <text x="206" y="270" font-size="21">do they face?</text>
+            <text x="115" y="330" transform="rotate(-6 115 330)">Customer Feedback</text>
+            <path d="M115 340 L300 320" stroke="#1590d4" stroke-width="2.5"/>
+            <g font-size="21" stroke="#1d3f9a" stroke-width="2" >
+              <rect x="120" y="365" width="18" height="18" fill="none"/><path d="M123 374l5 5 12-15" fill="none" stroke="#1590d4"/>
+              <rect x="120" y="400" width="18" height="18" fill="none"/><path d="M123 409l5 5 12-15" fill="none" stroke="#1590d4"/>
+              <rect x="120" y="435" width="18" height="18" fill="none"/><path d="M123 444l5 5 12-15" fill="none" stroke="#1590d4"/>
+            </g>
+            <text x="150" y="381" font-size="21">Product is useful</text>
+            <text x="150" y="416" font-size="21">Easy to use</text>
+            <text x="150" y="451" font-size="21">Areas to improve</text>
+          </g>
+          <!-- right page -->
+          <g fill="#1d3f9a" font-size="24">
+            <text x="420" y="132" transform="rotate(-5 420 132)">Product vs. Customer Need</text>
+            <path d="M420 142 L640 122" stroke="#1590d4" stroke-width="2.5"/>
+            <ellipse cx="490" cy="205" rx="58" ry="48" fill="none" stroke="#1590d4" stroke-width="2.5"/>
+            <ellipse cx="585" cy="195" rx="58" ry="48" fill="none" stroke="#1590d4" stroke-width="2.5"/>
+            <path d="M538 168 q15 30 -2 64 q-14 -28 2 -64z" fill="#bfe4f8"/>
+            <text x="455" y="200" font-size="19">Your</text>
+            <text x="448" y="222" font-size="19">Product</text>
+            <text x="565" y="192" font-size="19">Customer</text>
+            <text x="580" y="214" font-size="19">Need</text>
+            <path d="M540 260 v24 M532 276l8 8 8-8" stroke="#1d3f9a" stroke-width="2" fill="none"/>
+            <rect x="465" y="295" width="160" height="40" rx="20" fill="#e3f3fc" stroke="#1590d4" stroke-width="2.2" transform="rotate(-5 545 315)"/>
+            <text x="480" y="323" font-size="22" transform="rotate(-5 545 315)">Product-Market Fit</text>
+            <text x="440" y="388" transform="rotate(-5 440 388)">Market Demand</text>
+            <path d="M440 398 L590 384" stroke="#1590d4" stroke-width="2.5"/>
+            <path d="M455 480 V405 M455 480 H650" stroke="#1d3f9a" stroke-width="2" fill="none"/>
+            <g fill="#bfe4f8" stroke="#1590d4" stroke-width="2">
+              <rect x="470" y="462" width="22" height="16"/><rect x="505" y="448" width="22" height="30"/><rect x="540" y="432" width="22" height="46"/><rect x="575" y="414" width="22" height="64"/><rect x="610" y="398" width="22" height="80"/>
+            </g>
+            <path d="M470 445 Q560 430 640 385 M628 383l13 1-5 12" stroke="#1590d4" stroke-width="2.5" fill="none"/>
+          </g>
+          <rect x="28" y="300" width="40" height="52" fill="#62c1f0" opacity=".85"/>
+        </g>
+        <!-- pen -->
+        <g transform="rotate(28 700 330)"><rect x="688" y="180" width="20" height="260" rx="8" fill="#1d3f9a"/><rect x="688" y="180" width="20" height="40" rx="6" fill="#c6ccd8"/><path d="M688 440 l10 30 l10 -30z" fill="#c6ccd8"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== WHO WE EMPOWER ====================== -->
+<section class="pad bg-soft" id="empower">
   <div class="container">
-    <div class="hero-content">
-      <!-- Badge -->
-      <div class="hero-badge">
-        <span class="hero-badge-dot"><i class="fas fa-bolt"></i></span>
-        India's Fastest Growing Business Intelligence Platform for Entrepreneurs
+    <div class="eyebrow reveal">Who We Empower</div>
+    <h2 class="h2 reveal">Companies at every stage of<br>building a customer-loved product</h2>
+    <p class="sub reveal">From validating ideas to finding product–market fit and preparing for scale, we offer stage-specific support to move you forward.</p>
+
+    <div class="grid-2">
+      <article class="card reveal">
+        <div class="card-top"><div class="ibox"><svg class="ico"><use href="#i-bulb"/></svg></div>
+          <div><h3><span class="n">01.</span>Ideation Stage Companies</h3><p><b>Focus:</b> Problem–solution fit, market research, and customer discovery interviews.</p></div></div>
+        <hr>
+        <div class="card-bottom"><div class="ib"><svg class="ico"><use href="#i-doc"/></svg></div><p><b>Results / Deliverables:</b> Value proposition canvas, initial business model canvas, and target customer canvas.</p></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><div class="ibox"><svg class="ico"><use href="#i-layers"/></svg></div>
+          <div><h3><span class="n">02.</span>Validation Stage Companies</h3><p><b>Focus:</b> Building an MVP, validating core assumptions, and acquiring the first 10–50 pilot users.</p></div></div>
+        <hr>
+        <div class="card-bottom"><div class="ib"><svg class="ico"><use href="#i-bars"/></svg></div><p><b>Results:</b> Working MVP and early user feedback loop.</p></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><div class="ibox"><svg class="ico"><use href="#i-rocket"/></svg></div>
+          <div><h3><span class="n">03.</span>Early Stage Companies</h3><p><b>Focus:</b> Achieving PMF, refining unit economics, establishing repeatable sales and onboarding channels, and brand positioning.</p></div></div>
+        <hr>
+        <div class="card-bottom"><div class="ib"><svg class="ico"><use href="#i-target"/></svg></div><p><b>Results:</b> Early revenue, customer acquisition strategy, customer LTV projection, and demonstrable retention curve.</p></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><div class="ibox"><svg class="ico"><use href="#i-growth"/></svg></div>
+          <div><h3><span class="n">04.</span>Growth Stage Companies <span class="pill sm">In Progress</span></h3><p><b>Focus:</b> Go-to-market acceleration, scaling, optimizing distribution channels, and improving operational efficiency.</p></div></div>
+        <hr>
+        <div class="card-bottom"><div class="ib"><svg class="ico"><use href="#i-layers"/></svg></div><p><b>Results (Planned):</b> Predictable revenue growth (e.g., ARR/MRR benchmarks), established sales funnels, and department-level KPIs.</p></div>
+      </article>
+    </div>
+
+    <div class="quote-band reveal">
+      <span class="q">“</span>
+      <blockquote>Building a product is only the beginning —<br>finding the customer is what matters.</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== CHALLENGES ====================== -->
+<section class="pad" id="challenges">
+  <div class="container">
+    <div class="eyebrow reveal">Common Challenges We Solve</div>
+    <h2 class="h2 reveal">Great ideas deserve more than <span class="swash">guesswork.<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 10C60 2 140 2 197 6"/></svg></span></h2>
+    <p class="sub reveal">Building a product is one thing. Finding the right customers and proving its value is another.<br>We help founders navigate <strong>the decisions that matter most.</strong></p>
+
+    <div class="grid-2">
+      <article class="card reveal">
+        <div class="card-top"><div class="ibox"><svg class="ico"><use href="#i-target"/></svg></div>
+          <div><h3><span class="n">01.</span>Uncertain Target Market</h3><p>You have a product, but you're unsure which customer segment needs it most.</p></div></div>
+        <hr>
+        <div style="padding-left:108px"><span class="pill">How OneRule helps</span><p>Identify promising customer segments, understand their needs, and clarify who your product is best suited for.</p></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><div class="ibox"><svg class="ico"><use href="#i-users"/></svg></div>
+          <div><h3><span class="n">02.</span>Difficulty Acquiring Initial Customers</h3><p>You have a product and a clear proposition, but reaching relevant prospects and converting them into paying customers remains difficult.</p></div></div>
+        <hr>
+        <div style="padding-left:108px"><span class="pill">How OneRule helps</span><p>Refine your target audience, identify relevant acquisition channels, and develop a practical approach to reaching and engaging early customers.</p></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><div class="ibox"><svg class="ico"><use href="#i-flask"/></svg></div>
+          <div><h3><span class="n">03.</span>Lack of Market Validation</h3><p>Interest in your idea doesn't necessarily mean customers will use it or pay for it.</p></div></div>
+        <hr>
+        <div style="padding-left:108px"><span class="pill">How OneRule helps</span><p>Test critical assumptions, gather real-world customer feedback, and assess whether the problem and proposed solution are worth pursuing.</p></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><div class="ibox"><svg class="ico"><use href="#i-puzzle"/></svg></div>
+          <div><h3><span class="n">04.</span>Struggling to Build the Right Product</h3><p>You understand the problem, but translating it into a product that delivers meaningful customer value remains challenging.</p></div></div>
+        <hr>
+        <div style="padding-left:108px"><span class="pill">How OneRule helps</span><p>Clarify the problem statement, define the core customer benefits, and prioritise product features around validated customer needs.</p></div>
+      </article>
+    </div>
+
+    <div class="help-band reveal">
+      <div class="mt"><svg viewBox="0 0 220 70" width="190" height="62"><use href="#i-mountain"/></svg></div>
+      <div><h3>Not sure which challenge is holding you back?</h3><p>Tell us where you are in your journey, and let's identify the right next step.</p></div>
+      <a href="#contact" class="btn btn-primary">Discuss Your Business <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== OUR PROCESS ====================== -->
+<section class="pad bg-soft" id="process">
+  <div class="container">
+    <div class="eyebrow reveal">Our Process</div>
+    <h2 class="h2 reveal">From inspiration to a product<br>customers actually <span class="swash">choose.<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 10C60 2 140 2 197 6"/></svg></span></h2>
+    <p class="sub reveal">A structured, research-backed journey that replaces assumptions with evidence — <strong>one validated step at a time.</strong></p>
+
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step-head"><div class="ibox" style="flex:0 0 64px;height:64px;width:64px"><svg class="ico"><use href="#i-user-plus"/></svg></div><span class="num">01</span></div>
+        <h3>Register with OneRule</h3>
+        <p>Share your idea, product and current stage. We get to know your goals, your team and the problem you're solving.</p>
+        <div class="chips"><span class="chip">Onboarding call</span><span class="chip">Goal setting</span></div>
+      </article>
+      <article class="step reveal">
+        <div class="step-head"><div class="ibox" style="flex:0 0 64px;height:64px;width:64px"><svg class="ico"><use href="#i-link"/></svg></div><span class="num">02</span></div>
+        <h3>Match Your Inspiration</h3>
+        <p>We map your product to the customers who need it — aligning what you've built with clearly defined customer segments.</p>
+        <div class="chips"><span class="chip">Product</span><span class="chip">+ Customer segmentation</span></div>
+      </article>
+      <article class="step reveal">
+        <div class="step-head"><div class="ibox" style="flex:0 0 64px;height:64px;width:64px"><svg class="ico"><use href="#i-radar"/></svg></div><span class="num">03</span></div>
+        <h3>360° Research</h3>
+        <p>Deep research across six intelligence lenses to understand your market, your customers and the risks ahead.</p>
+        <div class="chips"><span class="chip">Market</span><span class="chip">Customer</span><span class="chip">Business</span><span class="chip">Growth</span><span class="chip">Innovation</span><span class="chip">Risk</span></div>
+      </article>
+      <article class="step reveal">
+        <div class="step-head"><div class="ibox" style="flex:0 0 64px;height:64px;width:64px"><svg class="ico"><use href="#i-idcard"/></svg></div><span class="num">04</span></div>
+        <h3>Define Your ICP</h3>
+        <p>Research turns into a sharp Ideal Customer Profile — who buys, why they buy, and where to find them.</p>
+        <div class="chips"><span class="chip">Ideal Customer Profile</span><span class="chip">Personas</span></div>
+      </article>
+      <article class="step reveal">
+        <div class="step-head"><div class="ibox" style="flex:0 0 64px;height:64px;width:64px"><svg class="ico"><use href="#i-chat"/></svg></div><span class="num">05</span></div>
+        <h3>Customer Validation</h3>
+        <p>Present your product directly to real customers. Their feedback validates — and continuously sharpens — your ICP.</p>
+        <div class="chips"><span class="chip">Direct presentation</span><span class="chip">ICP ⇄ Validation</span></div>
+      </article>
+      <article class="step reveal">
+        <div class="step-head"><div class="ibox" style="flex:0 0 64px;height:64px;width:64px"><svg class="ico"><use href="#i-star"/></svg></div><span class="num">06</span></div>
+        <h3>USP &amp; MVP</h3>
+        <p>Validated insights shape a clear Unique Selling Proposition and a focused MVP built around what customers truly value.</p>
+        <div class="chips"><span class="chip">Unique Selling Proposition</span><span class="chip">Minimum Viable Product</span></div>
+      </article>
+    </div>
+
+    <div class="loop reveal">
+      <div class="ibox" style="flex:0 0 72px;height:72px"><svg class="ico"><use href="#i-loop"/></svg></div>
+      <div><h3>And then — we keep improving.</h3><p>Every launch feeds the next cycle, so your product gets sharper with every round of customer feedback.</p></div>
+      <div class="loop-flow">
+        <span>Iterate</span><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+        <span>Validate</span><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+        <span>Refine</span>
       </div>
-      <!-- Headline -->
-      <h1 id="hero-headline">Helping Entrepreneurs<br>Build <em>Smarter Businesses</em></h1>
-      <p class="hero-sub text-muted">Business intelligence, startup guidance, industry insights, and growth tools — all in one platform built for Indian entrepreneurs.</p>
-      <!-- CTAs -->
-      <div class="hero-cta-group d-flex align-center gap-12" style="justify-content:center;flex-wrap:wrap">
-        <a href="dashboard.html" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Get Started Free</a>
-        <a href="services.html" class="btn btn-outline btn-lg">Explore Services</a>
-      </div>
-      <!-- User Selection Cards -->
-      <div class="user-select-cards">
-        <!-- Card 1 -->
-        <div class="user-card" onclick="window.location='dashboard.html'" tabindex="0" role="button" aria-label="I'm an Existing Business Owner">
-          <div class="user-card-icon"><i class="fas fa-building"></i></div>
-          <h3>Existing Business Owner</h3>
-          <p>Analyze your business health, track market trends, and access curated growth strategies.</p>
-          <a href="dashboard.html" class="btn btn-dark btn-sm w-full" style="justify-content:center">
-            Go to Dashboard <i class="fas fa-arrow-right"></i>
-          </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SERVICES ====================== -->
+<section class="pad services" id="services">
+  <div class="container">
+    <div class="eyebrow reveal">Our Services</div>
+    <h2 class="h2 reveal">Everything you need to find,<br>win and keep the right customers</h2>
+    <p class="sub reveal">Three focused services designed to take you from uncertainty to a product the market genuinely wants.</p>
+
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <span class="no">01</span>
+        <div class="ibox"><svg class="ico"><use href="#i-search"/></svg></div>
+        <h3>Market &amp; Customer Research</h3>
+        <p class="desc">Understand your market and the people in it before you invest another rupee in building.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><span><b>Market sizing</b> — TAM, SAM &amp; SOM analysis</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Competitor &amp; trend analysis</b> to find gaps you can own</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Customer segmentation</b> &amp; persona development</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Customer discovery interviews</b> &amp; surveys</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Pain-point &amp; needs mapping</b> (Jobs-to-be-Done)</span></li>
+        </ul>
+        <div class="out"><b>You get:</b> Market research report, ICP document &amp; customer personas.</div>
+        <a href="#contact" class="link">Start with research <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="svc reveal">
+        <span class="no">02</span>
+        <div class="ibox"><svg class="ico"><use href="#i-users"/></svg></div>
+        <h3>Customer Acquisition &amp; Validation</h3>
+        <p class="desc">Put your product in front of real customers and prove — with data — that they'll use it and pay for it.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><span><b>Assumption &amp; hypothesis testing</b> with clear success metrics</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Pilot programs</b> to win your first 10–50 users</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Acquisition channel testing</b> — find what works, cut what doesn't</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Pricing &amp; willingness-to-pay</b> validation</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Structured feedback loops</b> &amp; conversion tracking</span></li>
+        </ul>
+        <div class="out"><b>You get:</b> Validation report, early adopters &amp; a repeatable acquisition playbook.</div>
+        <a href="#contact" class="link">Validate your product <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="svc reveal">
+        <span class="no">03</span>
+        <div class="ibox"><svg class="ico"><use href="#i-target"/></svg></div>
+        <h3>Product–Market Fit Advisory</h3>
+        <p class="desc">Ongoing, hands-on guidance to align your product, positioning and growth with what the market truly wants.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><span><b>USP &amp; value proposition</b> design</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>MVP scoping</b> &amp; feature prioritisation</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Positioning &amp; go-to-market</b> strategy</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>PMF metrics</b> — retention, NPS &amp; the 40% test</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Unit economics</b> review &amp; scale-readiness check</span></li>
+        </ul>
+        <div class="out"><b>You get:</b> PMF scorecard, product roadmap &amp; a growth-ready strategy.</div>
+        <a href="#contact" class="link">Get PMF advisory <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ROADMAP (Test & Trust) ====================== -->
+<section class="pad roadmap" id="roadmap">
+  <div class="container">
+    <div class="rm-box reveal">
+      <div style="position:relative;z-index:1">
+        <div class="eyebrow left">Your Roadmap to Results</div>
+        <h2>See exactly how we'll help you hit your target.</h2>
+        <p>No vague promises. Before you commit, get a clear, personalised roadmap showing every milestone between where you are today and where you want to be.</p>
+        <a href="#contact" class="btn btn-white">Check Your Roadmap <svg><use href="#i-arrow"/></svg></a>
+        <div class="rm-note">
+          <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Free to explore</span>
+          <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Built for your stage</span>
+          <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Clear milestones</span>
         </div>
-        <!-- Card 2 -->
-        <div class="user-card" onclick="window.location='startup-resources.html'" tabindex="0" role="button" aria-label="I'm a Budding Entrepreneur">
-          <div class="user-card-icon" style="background:linear-gradient(135deg,#10b981,#0ea5e9)"><i class="fas fa-seedling"></i></div>
-          <h3>Budding Entrepreneur</h3>
-          <p>Discover startup ideas, government schemes, funding opportunities, and step-by-step guidance.</p>
-          <a href="startup-resources.html" class="btn btn-dark btn-sm w-full" style="justify-content:center">
-            Start Your Journey <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl"><span class="wk">Week 1–2</span><div><h4>Discovery &amp; Research</h4><small>Market, customer &amp; risk intelligence</small></div><span class="st">Completed</span></div>
+        <div class="tl on"><span class="wk">Week 3–4</span><div><h4>ICP &amp; Customer Validation</h4><small>Present to real customers, gather proof</small></div><span class="st">In progress</span><div class="bar"><i></i></div></div>
+        <div class="tl"><span class="wk">Week 5–6</span><div><h4>USP &amp; MVP Definition</h4><small>Focus the product on validated needs</small></div><span class="st">Up next</span></div>
+        <div class="tl"><span class="wk">Week 7+</span><div><h4>Iterate → Validate → Refine</h4><small>Towards product–market fit</small></div><span class="st">Planned</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════ STATS BAR ══════════════════ -->
-<div class="stats-bar">
-  <div class="container">
-    <div class="stats-grid">
-      <div class="stat-item animate-on-scroll">
-        <div class="stat-number"><span data-count="12000" data-suffix="+">12000+</span></div>
-        <div class="stat-label">Entrepreneurs Helped</div>
-      </div>
-      <div class="stat-item animate-on-scroll stagger-1">
-        <div class="stat-number"><span data-count="340" data-suffix="+">340+</span></div>
-        <div class="stat-label">Industry Reports</div>
-      </div>
-      <div class="stat-item animate-on-scroll stagger-2">
-        <div class="stat-number"><span data-count="95" data-suffix="%">95%</span></div>
-        <div class="stat-label">Client Satisfaction</div>
-      </div>
-      <div class="stat-item animate-on-scroll stagger-3">
-        <div class="stat-number"><span data-count="50" data-suffix="+">50+</span></div>
-        <div class="stat-label">Government Schemes Tracked</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════════ DAILY INDUSTRY UPDATES ══════════════════ -->
-<section class="section" aria-labelledby="updates-heading">
-  <div class="container">
-    <div class="section-header animate-on-scroll" style="margin-bottom:40px">
-      <div class="section-label"><i class="fas fa-newspaper"></i> Live Updates</div>
-      <h2 id="updates-heading">Daily Industry Updates</h2>
-      <p>Stay ahead with the latest from startup ecosystems, policy changes, and market movements.</p>
-    </div>
-    <div class="updates-scroll-wrap">
-      <div class="updates-scroll" role="list">
-
-        <article class="news-card" role="listitem">
-          <div class="news-meta">
-            <span class="news-tag tag-funding">Funding</span>
-            <span class="news-date"><i class="far fa-calendar"></i> May 9, 2025</span>
-          </div>
-          <h4>Meesho Raises ₹1,200 Cr in Series G, Eyes Tier-3 Expansion</h4>
-          <p>Social commerce platform strengthens its position in underserved markets with massive capital influx.</p>
-          <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
-        </article>
-
-        <article class="news-card" role="listitem">
-          <div class="news-meta">
-            <span class="news-tag tag-policy">Policy</span>
-            <span class="news-date"><i class="far fa-calendar"></i> May 8, 2025</span>
-          </div>
-          <h4>Govt Launches ₹10,000 Cr MSME Innovation Fund for FY26</h4>
-          <p>New fund targets deep-tech and green manufacturing startups across 15 identified sectors.</p>
-          <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
-        </article>
-
-        <article class="news-card" role="listitem">
-          <div class="news-meta">
-            <span class="news-tag tag-market">Market</span>
-            <span class="news-date"><i class="far fa-calendar"></i> May 8, 2025</span>
-          </div>
-          <h4>EV Sector Sees 68% YoY Growth — Opportunity for Ancillary Businesses</h4>
-          <p>Charging infra, battery recycling, and fleet management emerge as hottest adjacent segments.</p>
-          <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
-        </article>
-
-        <article class="news-card" role="listitem">
-          <div class="news-meta">
-            <span class="news-tag tag-startup">Startup</span>
-            <span class="news-date"><i class="far fa-calendar"></i> May 7, 2025</span>
-          </div>
-          <h4>India Adds 5 New Unicorns in Q1 2025 — Fintech Leads the Pack</h4>
-          <p>With 140+ unicorns, India cements 3rd-place globally; B2B SaaS and agritech on watch list.</p>
-          <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
-        </article>
-
-        <article class="news-card" role="listitem">
-          <div class="news-meta">
-            <span class="news-tag tag-industry">Industry</span>
-            <span class="news-date"><i class="far fa-calendar"></i> May 7, 2025</span>
-          </div>
-          <h4>D2C Brands Hit ₹1 Lakh Cr GMV — Omnichannel Strategy Key Differentiator</h4>
-          <p>Top-performing D2C brands reveal that offline presence now drives 38% of total revenue.</p>
-          <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
-        </article>
-
-        <article class="news-card" role="listitem">
-          <div class="news-meta">
-            <span class="news-tag tag-policy">Policy</span>
-            <span class="news-date"><i class="far fa-calendar"></i> May 6, 2025</span>
-          </div>
-          <h4>PLI Scheme Extended to 4 More Sectors Including Textiles and Chemicals</h4>
-          <p>Production-linked incentives now cover 20 sectors with total outlay of ₹2 lakh crore.</p>
-          <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
-        </article>
-
-        <article class="news-card" role="listitem">
-          <div class="news-meta">
-            <span class="news-tag tag-funding">Funding</span>
-            <span class="news-date"><i class="far fa-calendar"></i> May 6, 2025</span>
-          </div>
-          <h4>Zepto Eyes IPO in 2025, Valuation Crosses $5 Billion Mark</h4>
-          <p>Quick-commerce leader accelerates profitability drive as public market debut approaches.</p>
-          <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
-        </article>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════ CORE SERVICES ══════════════════ -->
-<section class="section" style="background:var(--color-surface)" aria-labelledby="services-heading">
-  <div class="container">
-    <div class="section-header centered animate-on-scroll" style="margin-bottom:56px">
-      <div class="section-label"><i class="fas fa-th-large"></i> What We Offer</div>
-      <h2 id="services-heading">Everything You Need to Grow</h2>
-      <p>Four powerful pillars that give your business a competitive edge — from diagnostics to discovery.</p>
-    </div>
-    <div class="cards-grid">
-      <div class="feature-card animate-on-scroll">
-        <div class="feature-icon icon-blue"><i class="fas fa-heartbeat"></i></div>
-        <h3>Check Business Health</h3>
-        <p>Run a comprehensive analysis on growth, operations, cash flow, and market performance. Identify risks before they become problems.</p>
-        <a href="tools.html" class="card-link">Run Analysis <i class="fas fa-arrow-right"></i></a>
-      </div>
-      <div class="feature-card animate-on-scroll stagger-1">
-        <div class="feature-icon icon-teal"><i class="fas fa-lightbulb"></i></div>
-        <h3>Idea Opportunities</h3>
-        <p>Discover trending business opportunities based on market gaps, consumer behavior, and sectoral data curated for Indian markets.</p>
-        <a href="startup-resources.html" class="card-link">Explore Ideas <i class="fas fa-arrow-right"></i></a>
-      </div>
-      <div class="feature-card animate-on-scroll stagger-2">
-        <div class="feature-icon icon-green"><i class="fas fa-landmark"></i></div>
-        <h3>Government Schemes</h3>
-        <p>Access a curated database of MSME, Startup India, SIDBI, and state-level schemes with eligibility filters and application guides.</p>
-        <a href="startup-resources.html#schemes" class="card-link">Find Schemes <i class="fas fa-arrow-right"></i></a>
-      </div>
-      <div class="feature-card animate-on-scroll stagger-3">
-        <div class="feature-icon icon-amber"><i class="fas fa-chart-bar"></i></div>
-        <h3>Industry Reports</h3>
-        <p>Download sector-specific market research, trend analyses, and competitive intelligence reports updated every quarter.</p>
-        <a href="services.html" class="card-link">Browse Reports <i class="fas fa-arrow-right"></i></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════ WHY CHOOSE US ══════════════════ -->
-<section class="section" aria-labelledby="why-heading">
+<!-- ====================== WHY ONERULE ====================== -->
+<section class="pad why" id="why">
   <div class="container">
     <div class="why-grid">
-      <!-- Visual -->
-      <div class="why-visual animate-on-scroll">
-        <div class="why-visual-inner">
-          <div class="mini-card">
-            <div class="mini-card-icon">📈</div>
-            <div class="mini-card-label">Revenue Growth</div>
-            <div class="mini-card-value">+42%</div>
-          </div>
-          <div class="mini-card">
-            <div class="mini-card-icon">🏆</div>
-            <div class="mini-card-label">Success Rate</div>
-            <div class="mini-card-value">94%</div>
-          </div>
-          <div class="mini-card">
-            <div class="mini-card-icon">💰</div>
-            <div class="mini-card-label">Funding Raised</div>
-            <div class="mini-card-value">₹480Cr</div>
-          </div>
-          <div class="mini-card">
-            <div class="mini-card-icon">🚀</div>
-            <div class="mini-card-label">Startups Launched</div>
-            <div class="mini-card-value">2,400+</div>
-          </div>
-        </div>
-        <div style="margin-top:24px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:20px">
-          <div class="d-flex align-center justify-between mb-8">
-            <span style="font-size:.82rem;font-weight:600;color:var(--color-text-muted)">Platform Activity</span>
-            <span style="font-size:.75rem;color:var(--color-success)">● Live</span>
-          </div>
-          <div style="display:flex;gap:4px;align-items:flex-end;height:48px">
-            <div style="flex:1;background:var(--color-accent);opacity:.3;border-radius:3px 3px 0 0;height:40%"></div>
-            <div style="flex:1;background:var(--color-accent);opacity:.5;border-radius:3px 3px 0 0;height:60%"></div>
-            <div style="flex:1;background:var(--color-accent);opacity:.7;border-radius:3px 3px 0 0;height:75%"></div>
-            <div style="flex:1;background:var(--color-accent);border-radius:3px 3px 0 0;height:100%"></div>
-            <div style="flex:1;background:var(--color-accent);opacity:.8;border-radius:3px 3px 0 0;height:85%"></div>
-            <div style="flex:1;background:var(--color-accent);opacity:.6;border-radius:3px 3px 0 0;height:65%"></div>
-            <div style="flex:1;background:var(--color-accent-2);border-radius:3px 3px 0 0;height:90%"></div>
-          </div>
+      <div class="reveal">
+        <div class="eyebrow left">Why OneRule</div>
+        <h2>Decisions driven by real customers, <span class="swash">not assumptions.<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 10C60 2 140 2 197 6"/></svg></span></h2>
+        <p class="lede">Most products don't fail because they're badly built — they fail because nobody needed them. Every recommendation we make is backed by evidence from the customers you want to win.</p>
+        <div class="compare">
+          <div><h5>The guesswork way</h5><ul>
+            <li><svg viewBox="0 0 24 24" stroke="#c0c7d4"><use href="#i-x"/></svg>"Everyone is our customer"</li>
+            <li><svg viewBox="0 0 24 24" stroke="#c0c7d4"><use href="#i-x"/></svg>Build first, ask later</li>
+            <li><svg viewBox="0 0 24 24" stroke="#c0c7d4"><use href="#i-x"/></svg>Opinions from friends</li>
+          </ul></div>
+          <div><h5>The OneRule way</h5><ul>
+            <li><svg viewBox="0 0 24 24" stroke="#1590d4"><use href="#i-check"/></svg>A sharply defined ICP</li>
+            <li><svg viewBox="0 0 24 24" stroke="#1590d4"><use href="#i-check"/></svg>Validate, then build</li>
+            <li><svg viewBox="0 0 24 24" stroke="#1590d4"><use href="#i-check"/></svg>Evidence from real buyers</li>
+          </ul></div>
         </div>
       </div>
-      <!-- Text -->
-      <div class="animate-on-scroll stagger-1">
-        <div class="section-header">
-          <div class="section-label"><i class="fas fa-star"></i> Why OneRule</div>
-          <h2 id="why-heading">Built for the Indian Business Ecosystem</h2>
-          <p>We combine real-time data, AI-driven insights, and domain expertise to give you an unfair advantage.</p>
-        </div>
-        <div class="why-points mt-32">
-          <div class="why-point">
-            <div class="why-point-icon icon-blue"><i class="fas fa-database"></i></div>
-            <div class="why-point-text">
-              <h4>Real-Time Data Intelligence</h4>
-              <p>Live feeds from BSE, SEBI, DPIIT, and 200+ industry sources — all filtered for your sector.</p>
-            </div>
-          </div>
-          <div class="why-point">
-            <div class="why-point-icon icon-green"><i class="fas fa-robot"></i></div>
-            <div class="why-point-text">
-              <h4>AI-Powered Business Insights</h4>
-              <p>Machine learning models trained on thousands of Indian business datasets surface actionable strategies.</p>
-            </div>
-          </div>
-          <div class="why-point">
-            <div class="why-point-icon icon-amber"><i class="fas fa-users"></i></div>
-            <div class="why-point-text">
-              <h4>Expert Mentor Network</h4>
-              <p>Connect with 500+ verified mentors, CA/CS professionals, and industry veterans on-demand.</p>
-            </div>
-          </div>
-          <div class="why-point">
-            <div class="why-point-icon icon-teal"><i class="fas fa-shield-alt"></i></div>
-            <div class="why-point-text">
-              <h4>Trusted by 12,000+ Entrepreneurs</h4>
-              <p>From solo founders to mid-size enterprises, our platform scales with your ambition.</p>
-            </div>
-          </div>
-        </div>
+
+      <div class="pillars">
+        <div class="pillar reveal"><div class="ibox"><svg class="ico"><use href="#i-users"/></svg></div><h3>Customer-first, always</h3><p>We talk to real customers — not just spreadsheets — so every insight reflects the market you'll actually sell to.</p></div>
+        <div class="pillar reveal"><div class="ibox"><svg class="ico"><use href="#i-compass"/></svg></div><h3>Stage-specific guidance</h3><p>From idea to growth, our support adapts to exactly where you are — no one-size-fits-all playbooks.</p></div>
+        <div class="pillar reveal"><div class="ibox"><svg class="ico"><use href="#i-shield"/></svg></div><h3>Evidence over opinion</h3><p>Six intelligence lenses and structured validation reduce risk before you spend on building or marketing.</p></div>
+        <div class="pillar reveal"><div class="ibox"><svg class="ico"><use href="#i-handshake"/></svg></div><h3>A partner, not a vendor</h3><p>We work alongside founders through every iteration, invested in your outcome — not just the deliverable.</p></div>
       </div>
+    </div>
+
+    <div class="stats reveal">
+      <div><b>6</b><span>Intelligence lenses in every study</span></div>
+      <div><b>4</b><span>Stages of business supported</span></div>
+      <div><b>10–50</b><span>Pilot users targeted at validation</span></div>
+      <div><b>1</b><span>Rule: your customer decides</span></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════ INDUSTRY INSIGHTS PREVIEW ══════════════════ -->
-<section class="section" style="background:var(--color-surface)" aria-labelledby="insights-heading">
+<!-- ====================== FINAL CTA ====================== -->
+<section class="cta" id="contact">
   <div class="container">
-    <div class="section-header centered animate-on-scroll" style="margin-bottom:48px">
-      <div class="section-label"><i class="fas fa-chart-line"></i> Intelligence</div>
-      <h2 id="insights-heading">Industry Insights</h2>
-      <p>Deep-dive analyses to sharpen your strategic thinking.</p>
-    </div>
-    <div class="insights-grid animate-on-scroll">
-      <div class="insight-big">
-        <span class="news-tag tag-market">Featured Report</span>
-        <h3>India's Startup Ecosystem Report 2025: The Next Wave of Innovation</h3>
-        <p>500+ pages of data on sectors, funding trends, regional hubs, and policy landscape shaping the decade.</p>
-        <a href="services.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3)">Download Free <i class="fas fa-download"></i></a>
+    <div class="cta-box reveal">
+      <div class="mtn"><svg viewBox="0 0 220 70" width="220" height="70" style="opacity:.9"><path d="M5 65l40-30 18 12 32-30 22 16 30-24 40 28 28 28z" fill="rgba(255,255,255,.18)" stroke="#bfe4f8" stroke-width="2"/><path d="M137 9v-8M137 1l16 4-16 4" stroke="#fff" stroke-width="2.5" fill="#fff"/></svg></div>
+      <div style="position:relative;z-index:1">
+        <h2>Ready to find the right customers for your product?</h2>
+        <p>Tell us about your idea and where you are today. We'll help you identify the clearest next step — no jargon, no obligation.</p>
       </div>
-      <div class="insights-side">
-        <div class="insight-small">
-          <div class="insight-small-icon icon-teal"><i class="fas fa-bolt"></i></div>
-          <div class="insight-small-text">
-            <h4>Clean Energy Opportunity Index 2025</h4>
-            <p>India's ₹35L Cr green economy roadmap creates 240+ business opportunities.</p>
-          </div>
-        </div>
-        <div class="insight-small">
-          <div class="insight-small-icon icon-amber"><i class="fas fa-store"></i></div>
-          <div class="insight-small-text">
-            <h4>Retail Transformation: Tier-2 & 3 Market Deep Dive</h4>
-            <p>240M new consumers entering formal retail in next 5 years — here's how to capture them.</p>
-          </div>
-        </div>
-        <div class="insight-small">
-          <div class="insight-small-icon icon-green"><i class="fas fa-seedling"></i></div>
-          <div class="insight-small-text">
-            <h4>AgriTech Revolution: ₹6 Lakh Cr Market Opportunity</h4>
-            <p>From precision farming to farm-to-fork supply chains — where smart money is moving.</p>
-          </div>
-        </div>
-        <div class="insight-small">
-          <div class="insight-small-icon icon-purple"><i class="fas fa-brain"></i></div>
-          <div class="insight-small-text">
-            <h4>AI Adoption in Indian SMEs: Barriers & Breakthroughs</h4>
-            <p>Only 8% of SMEs use AI today. The gap is your opportunity — exclusive survey data inside.</p>
-          </div>
-        </div>
+      <div class="cta-actions">
+        <a href="mailto:contact@oneruleventure.in" class="btn btn-white">Discuss Your Business <svg><use href="#i-arrow"/></svg></a>
+        <small>Usually replies within 24 hours</small>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════ TESTIMONIALS ══════════════════ -->
-
-<!-- ══════════════════ NEWSLETTER ══════════════════ -->
-<section class="section-sm">
+<!-- ====================== VISION ====================== -->
+<section class="vision" id="vision">
   <div class="container">
-    <div class="newsletter-section animate-on-scroll">
-      <div class="newsletter-inner">
-        <div>
-          <div class="section-label" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)"><i class="fas fa-envelope"></i> Newsletter</div>
-          <h2>Get Weekly Business Intelligence in Your Inbox</h2>
-          <p>Join 35,000+ entrepreneurs receiving curated insights every Monday morning.</p>
-        </div>
-        <div>
-          <form class="newsletter-form" aria-label="Newsletter subscription">
-            <input type="email" placeholder="Your email address" aria-label="Email address" required />
-            <button type="submit">Subscribe <i class="fas fa-arrow-right"></i></button>
-          </form>
-          <p style="color:rgba(255,255,255,.4);font-size:.78rem;margin-top:12px">No spam. Unsubscribe anytime. Privacy guaranteed.</p>
-        </div>
+    <div class="vision-box reveal">
+      <div class="eyebrow">Our Vision</div>
+      <h2>To build an ecosystem where no great idea dies due to <span class="swash">lack of resources.<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 10C60 2 140 2 197 6"/></svg></span></h2>
+      <p class="vision-sub">We believe talent is everywhere, but access isn't. OneRule exists to give every founder the research, customers and guidance they need to turn a great idea into a lasting business.</p>
+      <div class="vision-tri">
+        <div><svg class="ico"><use href="#i-bulb"/></svg>Great ideas</div>
+        <div><svg class="ico"><use href="#i-layers"/></svg>The right resources</div>
+        <div><svg class="ico"><use href="#i-growth"/></svg>Lasting businesses</div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ====================== NEWSLETTER ====================== -->
+<section class="news" id="newsletter">
+  <div class="container">
+    <div class="news-box reveal">
+      <div>
+        <div class="eyebrow left">The OneRule Newsletter</div>
+        <h2>Customer insights for founders, in your inbox.</h2>
+        <p>Practical frameworks on customer discovery, validation and product–market fit — plus real stories from founders building what customers want.</p>
+        <div class="news-list">
+          <span><svg viewBox="0 0 24 24"><use href="#i-book"/></svg>Founder playbooks</span>
+          <span><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg>5-minute reads</span>
+          <span><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg>Twice a month</span>
+        </div>
+      </div>
+      <form class="sub-form" onsubmit="event.preventDefault();this.querySelector('.form-ok').style.display='block';this.querySelector('.field').style.display='none';">
+        <div class="field">
+          <input type="email" required placeholder="Enter your email address" aria-label="Email address" />
+          <button class="btn btn-primary" type="submit">Subscribe <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="form-ok">Thanks for subscribing! Watch your inbox for the next issue.</div>
+        <p class="form-note">No spam, ever. Unsubscribe anytime.</p>
+      </form>
+    </div>
+  </div>
+</section>
 </main>
 
-<!-- ══════════════════ FOOTER ══════════════════ -->
-<footer class="footer" role="contentinfo">
+<!-- ====================== FOOTER ====================== -->
+<footer>
   <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-logo">
-          <div class="footer-logo-icon"><i class="fas fa-bolt"></i></div>
-          OneRule Venture
+    <div class="f-grid">
+      <div class="f-brand">
+        <a href="#home" class="brand">
+          <span class="logo">
+            <svg viewBox="0 0 118 84" fill="none"><path d="M18 34a41 33 0 0 1 82 0" stroke="#fff" stroke-width="7"/><path d="M28 34a31 24 0 0 1 62 0" stroke="#62c1f0" stroke-width="4"/><path d="M18 52a41 31 0 0 0 82 0" stroke="#fff" stroke-width="7"/><path d="M30 56a29 20 0 0 0 58 0" stroke="#62c1f0" stroke-width="3.5"/></svg>
+            <span class="logo-text"><b>ONE RULE</b><small style="color:#62c1f0">Your Business Matters</small></span>
+          </span>
+          <span class="brand-sep"></span>
+          <span class="brand-name">Venture</span>
+        </a>
+        <p>We help early-stage businesses find the right customers, validate their products, and build a foundation for sustainable growth.</p>
+        <div class="social">
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><use href="#i-in"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><use href="#i-xsoc"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><use href="#i-yt"/></svg></a>
         </div>
-        <p>Empowering India's entrepreneurs with intelligence, tools, and guidance to build businesses that matter.</p>
-        <div class="social-links">
-          <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-          <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        </div>
       </div>
-      <div class="footer-col">
-        <h5>Platform</h5>
-        <ul>
-          <li><a href="dashboard.html">Business Dashboard</a></li>
-          <li><a href="tools.html">Tools</a></li>
-          <li><a href="startup-resources.html">Startup Resources</a></li>
-          <li><a href="services.html">Industry Reports</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-        </ul>
+      <div>
+        <h6>Company</h6>
+        <ul><li><a href="#home">Home</a></li><li><a href="#why">Why OneRule</a></li><li><a href="#vision">Our Vision</a></li><li><a href="#process">Our Process</a></li></ul>
       </div>
-      <div class="footer-col">
-        <h5>Company</h5>
-        <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="about.html#team">Our Team</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+      <div>
+        <h6>Services</h6>
+        <ul><li><a href="#services">Market &amp; Customer Research</a></li><li><a href="#services">Acquisition &amp; Validation</a></li><li><a href="#services">PMF Advisory</a></li><li><a href="#roadmap">Your Roadmap</a></li></ul>
       </div>
-      <div class="footer-col">
-        <h5>Resources</h5>
-        <ul>
-          <li><a href="#">Documentation</a></li>
-          <li><a href="#">API Access</a></li>
-          <li><a href="#">Partner Program</a></li>
-          <li><a href="#">Press Kit</a></li>
-          <li><a href="#">Help Center</a></li>
+      <div>
+        <h6>Resources</h6>
+        <ul><li><a href="#newsletter">Newsletter</a></li><li><a href="#">Founder Playbooks</a></li><li><a href="#">Case Studies</a></li><li><a href="#">FAQs</a></li></ul>
+      </div>
+      <div>
+        <h6>Get in Touch</h6>
+        <ul class="f-contact">
+          <li><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><a href="mailto:contact@oneruleventure.in">contact@oneruleventure.in</a></li>
+          <li><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg><a href="tel:+919654444511">+91 96544 44511</a></li>
+          <li><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg><address style="font-style:normal">OneRule LLP<br>A-67, Sector-2, Noida,<br><span style="white-space:nowrap">Uttar Pradesh – 201301</span></address></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>© 2025 OneRule Venture. All rights reserved. Made with ❤️ in India.</p>
-      <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
-        <a href="#">Cookie Policy</a>
-      </div>
+    <div class="f-bottom">
+      <span>© <span id="yr">2026</span> OneRule Venture. All rights reserved.</span>
+      <nav><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></nav>
     </div>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // active nav on scroll
+  const links=[...document.querySelectorAll('.menu a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll',()=>{let i=0;secs.forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<160)i=k});links.forEach((a,k)=>a.classList.toggle('active',k===i));},{passive:true});
+  links.forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+</script>
+<script src="assets/auth.js" defer></script>
 </body>
 </html>

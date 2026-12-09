@@ -1,0 +1,11 @@
+# Database (user accounts, sessions, enquiries) - never commit
+data/
+*.db
+*.db-shm
+*.db-wal
+# Secrets
+.env
+.env.*
+# Dependencies / local tooling
+node_modules/
+.claude/

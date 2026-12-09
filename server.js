@@ -391,4 +391,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => console.log(`OneRule Venture running at http://localhost:${PORT}`));
+server.listen(PORT, () => {
+  console.log(`OneRule Venture running at http://localhost:${PORT}`);
+  console.log(`Database folder: ${DATA_DIR} | secure cookies: ${SECURE_COOKIE} | trust proxy: ${TRUST_PROXY}`);
+});

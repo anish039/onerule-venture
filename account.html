@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Account | OneRule Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/auth.css" />
+</head>
+<body class="or-app" data-protected>
+
+<header class="or-header">
+  <div class="or-wrap">
+    <a href="/" class="or-brand" aria-label="OneRule Venture home">
+      <span class="or-logo">
+        <svg viewBox="0 0 118 84" fill="none"><path d="M18 34a41 33 0 0 1 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M28 34a31 24 0 0 1 62 0" stroke="#1590d4" stroke-width="4"/><path d="M18 52a41 31 0 0 0 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M30 56a29 20 0 0 0 58 0" stroke="#1590d4" stroke-width="3.5"/></svg>
+        <span class="or-logo-text"><b>ONE RULE</b><small>Your Business Matters</small></span>
+      </span>
+      <span class="or-brand-sep"></span>
+      <span class="or-brand-name">Venture</span>
+    </a>
+    <nav class="or-header-links">
+      <a href="/">Home</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/account.html" class="active">My Account</a>
+      <div class="or-auth" data-auth-slot></div>
+    </nav>
+  </div>
+</header>
+
+<main class="or-page">
+  <div class="or-wrap">
+    <div class="or-page-head">
+      <div class="or-eyebrow">My Account</div>
+      <h1>Your account details</h1>
+    </div>
+
+    <div class="or-panel or-details">
+      <div class="or-profile">
+        <span class="or-avatar" data-user="initials"></span>
+        <div><h3 data-user="name"></h3><p data-user="email" style="color:#5d6782"></p></div>
+      </div>
+      <dl class="or-dl">
+        <dt>Full name</dt><dd data-user="name"></dd>
+        <dt>Email address</dt><dd data-user="email"></dd>
+        <dt>Member since</dt><dd data-user="since"></dd>
+      </dl>
+      <div class="or-actions">
+        <a href="/dashboard.html" class="or-btn or-btn-outline">Go to dashboard</a>
+        <button type="button" class="or-btn or-btn-primary" data-logout>Log out</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>

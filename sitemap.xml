@@ -4,18 +4,9 @@
     <loc>https://oneruleventure.com/</loc>
   </url>
   <url>
-    <loc>https://oneruleventure.com/about.html</loc>
+    <loc>https://oneruleventure.com/register.html</loc>
   </url>
   <url>
-    <loc>https://oneruleventure.com/services.html</loc>
-  </url>
-  <url>
-    <loc>https://oneruleventure.com/tools.html</loc>
-  </url>
-  <url>
-    <loc>https://oneruleventure.com/pricing.html</loc>
-  </url>
-  <url>
-    <loc>https://oneruleventure.com/contact.html</loc>
+    <loc>https://oneruleventure.com/login.html</loc>
   </url>
 </urlset>

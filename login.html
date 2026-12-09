@@ -1,154 +1,74 @@
 <!DOCTYPE html>
-<!-- OneRule Venture — auth/login.html -->
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Log In – OneRule Venture</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="auth.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log in | OneRule Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/auth.css" />
 </head>
-<body>
+<body class="or-app">
 
-<button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle theme">
-  <i class="fas fa-moon"></i>
-</button>
-
-<div class="auth-card">
-  <!-- Brand -->
-  <a href="../index.html" class="auth-brand">
-    <div class="auth-logo-icon"><i class="fas fa-bolt"></i></div>
-    <span class="auth-brand-name">OneRule Venture</span>
-  </a>
-
-  <h1 class="auth-title">Welcome back</h1>
-  <p class="auth-sub">Log in to your account to continue.</p>
-
-  <!-- Alert -->
-  <div class="auth-alert" id="alert" role="alert"></div>
-
-  <!-- Form -->
-  <form id="login-form" novalidate>
-
-    <div class="form-group">
-      <label class="form-label" for="email">Email address</label>
-      <input class="form-input" id="email" name="email" type="email"
-        autocomplete="email" placeholder="you@example.com" required />
-      <div class="field-error" data-error="email"></div>
-    </div>
-
-    <div class="form-group">
-      <label class="form-label" for="password">Password</label>
-      <div class="input-wrap">
-        <input class="form-input" id="password" name="password" type="password"
-          autocomplete="current-password" placeholder="Your password" required />
-        <button type="button" class="toggle-pw" aria-label="Show password" onclick="togglePasswordVisibility('password', this)">
-          <i class="fas fa-eye"></i>
-        </button>
-      </div>
-      <div class="field-error" data-error="password"></div>
-    </div>
-
-    <div class="forgot-wrap">
-      <a href="forgot-password.html" class="auth-link" style="font-size:.82rem">Forgot password?</a>
-    </div>
-
-    <div class="checkbox-wrap">
-      <input type="checkbox" id="remember_me" name="remember_me" />
-      <label class="checkbox-label" for="remember_me">Keep me signed in for 30 days</label>
-    </div>
-
-    <button type="submit" class="btn-auth" id="submit-btn">
-      <div class="spinner"></div>
-      <span class="btn-label">Log in</span>
-    </button>
-
-  </form>
-
-  <div class="auth-footer">
-    Don't have an account? <a href="register.html" class="auth-link">Sign up free</a>
-  </div>
-  <div class="auth-footer" style="margin-top:8px">
-    <a href="../index.html" class="auth-link" style="color:var(--muted);font-weight:400;font-size:.82rem">
-      ← Back to home
+<header class="or-header">
+  <div class="or-wrap">
+    <a href="/" class="or-brand" aria-label="OneRule Venture home">
+      <span class="or-logo">
+        <svg viewBox="0 0 118 84" fill="none"><path d="M18 34a41 33 0 0 1 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M28 34a31 24 0 0 1 62 0" stroke="#1590d4" stroke-width="4"/><path d="M18 52a41 31 0 0 0 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M30 56a29 20 0 0 0 58 0" stroke="#1590d4" stroke-width="3.5"/></svg>
+        <span class="or-logo-text"><b>ONE RULE</b><small>Your Business Matters</small></span>
+      </span>
+      <span class="or-brand-sep"></span>
+      <span class="or-brand-name">Venture</span>
     </a>
+    <a href="/" class="or-back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to home</a>
   </div>
-</div>
+</header>
 
-<script src="auth-api.js"></script>
-<script>
-  initTheme();
+<main class="or-auth-main">
+  <aside class="or-auth-aside">
+    <div class="or-eyebrow">Welcome back</div>
+    <h2>Pick up right where you left off.</h2>
+    <p>Log in to view your roadmap, track your progress and keep building a product customers want.</p>
+    <ul class="or-points">
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your personalised roadmap to results</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Research, ICP and validation insights in one place</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Direct line to the OneRule team</li>
+    </ul>
+    <p class="or-quote">“Decisions driven by real customers, not assumptions.”</p>
+  </aside>
 
-  // Show URL messages (e.g. ?verified=true from email link)
-  const params = new URLSearchParams(window.location.search);
-  const alert  = document.getElementById('alert');
-  if (params.get('verified') === 'true') {
-    alert.textContent = '✅ Email verified! You can now log in.';
-    alert.className   = 'auth-alert info show';
-  } else if (params.get('verified') === 'already') {
-    alert.textContent = 'Your email was already verified.';
-    alert.className   = 'auth-alert info show';
-  } else if (params.get('msg')) {
-    alert.textContent = decodeURIComponent(params.get('msg'));
-    alert.className   = 'auth-alert info show';
-  }
+  <section class="or-auth-panel">
+    <div class="or-card">
+      <h1>Log in</h1>
+      <p class="or-lead">Enter your email and password to access your account.</p>
 
-  // If already logged in, redirect
-  redirectIfLoggedIn();
+      <form class="or-form" data-auth-form="login" novalidate>
+        <div class="or-alert" role="alert" aria-live="polite"></div>
 
-  function togglePasswordVisibility(inputId, btn) {
-    const input = document.getElementById(inputId);
-    const icon  = btn.querySelector('i');
-    if (input.type === 'password') {
-      input.type = 'text';
-      icon.className = 'fas fa-eye-slash';
-      btn.setAttribute('aria-label', 'Hide password');
-    } else {
-      input.type = 'password';
-      icon.className = 'fas fa-eye';
-      btn.setAttribute('aria-label', 'Show password');
-    }
-  }
+        <div class="or-field">
+          <label for="email">Email address</label>
+          <div class="or-input"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></div>
+          <div class="or-err" id="email-err"></div>
+        </div>
 
-  document.getElementById('login-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearFieldErrors();
+        <div class="or-field">
+          <label for="password">Password</label>
+          <div class="or-input has-toggle">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required />
+            <button type="button" class="or-toggle" aria-label="Show password" aria-pressed="false"></button>
+          </div>
+          <div class="or-err"></div>
+        </div>
 
-    const btn    = document.getElementById('submit-btn');
-    const form   = e.target;
-    const email    = form.email.value.trim();
-    const password = form.password.value;
-    const remember = form.remember_me.checked;
+        <button type="submit" class="or-btn or-btn-primary">Log in <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
 
-    // Basic client-side validation
-    if (!email) { showFieldErrors({ email: 'Email is required.' }); return; }
-    if (!password) { showFieldErrors({ password: 'Password is required.' }); return; }
+      <p class="or-switch">Don't have an account? <a href="/register.html" data-keep-next>Create one</a></p>
+    </div>
+  </section>
+</main>
 
-    btn.disabled = true;
-    btn.classList.add('loading');
-    alert.className = 'auth-alert';
-
-    const res = await AuthAPI.login(email, password, remember);
-
-    btn.disabled = false;
-    btn.classList.remove('loading');
-
-    if (!res) return;
-
-    if (res.success) {
-      alert.textContent = '✅ Logged in! Redirecting…';
-      alert.className   = 'auth-alert success show';
-      setTimeout(() => { window.location.href = 'profile.html'; }, 800);
-    } else {
-      if (res.errors) {
-        showFieldErrors(res.errors);
-      } else {
-        alert.textContent = res.message || 'Login failed. Please try again.';
-        alert.className   = 'auth-alert error show';
-      }
-    }
-  });
-</script>
+<script src="/assets/auth-forms.js" defer></script>
 </body>
 </html>

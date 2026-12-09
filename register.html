@@ -1,189 +1,91 @@
 <!DOCTYPE html>
-<!-- OneRule Venture — auth/register.html -->
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create Account – OneRule Venture</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="auth.css" />
-  <style>
-    .auth-card { max-width: 500px; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create your account | OneRule Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/auth.css" />
 </head>
-<body>
+<body class="or-app">
 
-<button class="theme-toggle-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
-
-<div class="auth-card">
-  <a href="../index.html" class="auth-brand">
-    <div class="auth-logo-icon"><i class="fas fa-bolt"></i></div>
-    <span class="auth-brand-name">OneRule Venture</span>
-  </a>
-
-  <h1 class="auth-title">Create your account</h1>
-  <p class="auth-sub">Join 12,000+ entrepreneurs growing with OneRule.</p>
-
-  <div class="auth-alert" id="alert" role="alert"></div>
-
-  <!-- Account type selector -->
-  <p class="form-label" style="margin-bottom:10px">I am a…</p>
-  <div class="type-toggle">
-    <label class="type-option selected" id="type-existing">
-      <input type="radio" name="account_type" value="existing_owner" checked />
-      <i class="fas fa-building"></i>
-      <span>Existing Business Owner</span>
-    </label>
-    <label class="type-option" id="type-budding">
-      <input type="radio" name="account_type" value="budding_entrepreneur" />
-      <i class="fas fa-seedling"></i>
-      <span>Budding Entrepreneur</span>
-    </label>
+<header class="or-header">
+  <div class="or-wrap">
+    <a href="/" class="or-brand" aria-label="OneRule Venture home">
+      <span class="or-logo">
+        <svg viewBox="0 0 118 84" fill="none"><path d="M18 34a41 33 0 0 1 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M28 34a31 24 0 0 1 62 0" stroke="#1590d4" stroke-width="4"/><path d="M18 52a41 31 0 0 0 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M30 56a29 20 0 0 0 58 0" stroke="#1590d4" stroke-width="3.5"/></svg>
+        <span class="or-logo-text"><b>ONE RULE</b><small>Your Business Matters</small></span>
+      </span>
+      <span class="or-brand-sep"></span>
+      <span class="or-brand-name">Venture</span>
+    </a>
+    <a href="/" class="or-back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to home</a>
   </div>
+</header>
 
-  <form id="register-form" novalidate>
-    <input type="hidden" name="account_type" id="account_type_field" value="existing_owner" />
+<main class="or-auth-main">
+  <aside class="or-auth-aside">
+    <div class="or-eyebrow">Register with OneRule</div>
+    <h2>Step 01 of turning your product into a business customers want.</h2>
+    <p>Create your free account to start your journey — from research and ICP to validation, USP and MVP.</p>
+    <ul class="or-points">
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Stage-specific guidance for your business</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A clear roadmap with real milestones</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Evidence from real customers, not guesswork</li>
+    </ul>
+    <p class="or-quote">“Building a product is only the beginning — finding the customer is what matters.”</p>
+  </aside>
 
-    <div class="form-group">
-      <label class="form-label" for="full_name">Full name</label>
-      <input class="form-input" id="full_name" name="full_name" type="text"
-        autocomplete="name" placeholder="Rajesh Kumar" required />
-      <div class="field-error" data-error="full_name"></div>
+  <section class="or-auth-panel">
+    <div class="or-card">
+      <h1>Create your account</h1>
+      <p class="or-lead">It takes less than a minute.</p>
+
+      <form class="or-form" data-auth-form="register" novalidate>
+        <div class="or-alert" role="alert" aria-live="polite"></div>
+
+        <div class="or-field">
+          <label for="name">Full name</label>
+          <div class="or-input"><input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" maxlength="80" required /></div>
+          <div class="or-err"></div>
+        </div>
+
+        <div class="or-field">
+          <label for="email">Email address</label>
+          <div class="or-input"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></div>
+          <div class="or-err"></div>
+        </div>
+
+        <div class="or-field">
+          <label for="password">Password</label>
+          <div class="or-input has-toggle">
+            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" maxlength="128" required />
+            <button type="button" class="or-toggle" aria-label="Show password" aria-pressed="false"></button>
+          </div>
+          <div class="or-strength" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="or-hint">At least 8 characters, including a letter and a number.</div>
+          <div class="or-err"></div>
+        </div>
+
+        <div class="or-field">
+          <label for="confirmPassword">Confirm password</label>
+          <div class="or-input has-toggle">
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" maxlength="128" required />
+            <button type="button" class="or-toggle" aria-label="Show password" aria-pressed="false"></button>
+          </div>
+          <div class="or-err"></div>
+        </div>
+
+        <button type="submit" class="or-btn or-btn-primary">Create account <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+
+      <p class="or-switch">Already have an account? <a href="/login.html" data-keep-next>Log in</a></p>
     </div>
+  </section>
+</main>
 
-    <div class="form-group">
-      <label class="form-label" for="email">Email address</label>
-      <input class="form-input" id="email" name="email" type="email"
-        autocomplete="email" placeholder="rajesh@mybusiness.in" required />
-      <div class="field-error" data-error="email"></div>
-    </div>
-
-    <div class="form-group">
-      <label class="form-label" for="password">Password</label>
-      <div class="input-wrap">
-        <input class="form-input" id="password" name="password" type="password"
-          autocomplete="new-password" placeholder="Min. 8 characters" required />
-        <button type="button" class="toggle-pw" onclick="togglePw('password', this)">
-          <i class="fas fa-eye"></i>
-        </button>
-      </div>
-      <div class="pw-strength"><div class="pw-strength-fill" id="pw-fill"></div></div>
-      <div class="pw-strength-text" id="pw-text"></div>
-      <div class="field-error" data-error="password"></div>
-    </div>
-
-    <div class="form-group">
-      <label class="form-label" for="confirm_password">Confirm password</label>
-      <div class="input-wrap">
-        <input class="form-input" id="confirm_password" name="confirm_password" type="password"
-          autocomplete="new-password" placeholder="Repeat password" required />
-        <button type="button" class="toggle-pw" onclick="togglePw('confirm_password', this)">
-          <i class="fas fa-eye"></i>
-        </button>
-      </div>
-      <div class="field-error" data-error="confirm_password"></div>
-    </div>
-
-    <div class="checkbox-wrap">
-      <input type="checkbox" id="terms" name="terms" required />
-      <label class="checkbox-label" for="terms">
-        I agree to the <a href="#" class="auth-link">Terms of Service</a> and
-        <a href="#" class="auth-link">Privacy Policy</a>
-      </label>
-    </div>
-    <div class="field-error" data-error="terms" style="margin-top:-10px;margin-bottom:14px"></div>
-
-    <button type="submit" class="btn-auth" id="submit-btn">
-      <div class="spinner"></div>
-      <span class="btn-label"><i class="fas fa-bolt"></i> Create Account</span>
-    </button>
-  </form>
-
-  <div class="auth-footer">
-    Already have an account? <a href="login.html" class="auth-link">Log in</a>
-  </div>
-</div>
-
-<script src="auth-api.js"></script>
-<script>
-  initTheme();
-  redirectIfLoggedIn();
-
-  // Account type toggle
-  document.querySelectorAll('.type-option').forEach(opt => {
-    opt.addEventListener('click', () => {
-      document.querySelectorAll('.type-option').forEach(o => o.classList.remove('selected'));
-      opt.classList.add('selected');
-      document.getElementById('account_type_field').value = opt.querySelector('input').value;
-    });
-  });
-
-  // Password strength
-  document.getElementById('password').addEventListener('input', function() {
-    const { score, label, color } = scorePassword(this.value);
-    const fill = document.getElementById('pw-fill');
-    const text = document.getElementById('pw-text');
-    fill.style.width    = `${(score / 5) * 100}%`;
-    fill.style.background = color;
-    text.textContent    = label;
-    text.style.color    = color;
-  });
-
-  function togglePw(id, btn) {
-    const input = document.getElementById(id);
-    const icon  = btn.querySelector('i');
-    input.type = input.type === 'password' ? 'text' : 'password';
-    icon.className = input.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
-  }
-
-  document.getElementById('register-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearFieldErrors();
-
-    const form     = e.target;
-    const fullName = form.full_name.value.trim();
-    const email    = form.email.value.trim();
-    const password = form.password.value;
-    const confirm  = form.confirm_password.value;
-    const terms    = form.terms.checked;
-    const accType  = document.getElementById('account_type_field').value;
-    const alert    = document.getElementById('alert');
-
-    // Client-side checks
-    const errors = {};
-    if (!fullName || fullName.length < 2) errors.full_name = 'Name must be at least 2 characters.';
-    if (!email || !email.includes('@'))   errors.email = 'Valid email required.';
-    if (password.length < 8)             errors.password = 'Password must be at least 8 characters.';
-    if (password !== confirm)            errors.confirm_password = 'Passwords do not match.';
-    if (!terms)                          errors.terms = 'You must accept the terms to continue.';
-
-    if (Object.keys(errors).length) { showFieldErrors(errors); return; }
-
-    const btn = document.getElementById('submit-btn');
-    btn.disabled = true;
-    btn.classList.add('loading');
-    alert.className = 'auth-alert';
-
-    const res = await AuthAPI.register({ email, password, full_name: fullName, account_type: accType });
-
-    btn.disabled = false;
-    btn.classList.remove('loading');
-
-    if (!res) return;
-
-    if (res.success) {
-      alert.innerHTML = '✅ Account created! Check your email to verify your account.';
-      alert.className = 'auth-alert success show';
-      form.reset();
-    } else {
-      if (res.errors) showFieldErrors(res.errors);
-      else {
-        alert.textContent = res.message || 'Registration failed.';
-        alert.className   = 'auth-alert error show';
-      }
-    }
-  });
-</script>
+<script src="/assets/auth-forms.js" defer></script>
 </body>
 </html>

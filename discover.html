@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Let's Understand Your Business | OneRule Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/auth.css" />
+<link rel="stylesheet" href="/assets/enquiry.css" />
+</head>
+<body class="or-app" data-protected>
+<!-- Generated from enquiries.js option lists. -->
+
+<header class="or-header">
+  <div class="or-wrap">
+    <a href="/" class="or-brand" aria-label="OneRule Venture home">
+      <span class="or-logo">
+        <svg viewBox="0 0 118 84" fill="none"><path d="M18 34a41 33 0 0 1 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M28 34a31 24 0 0 1 62 0" stroke="#1590d4" stroke-width="4"/><path d="M18 52a41 31 0 0 0 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M30 56a29 20 0 0 0 58 0" stroke="#1590d4" stroke-width="3.5"/></svg>
+        <span class="or-logo-text"><b>ONE RULE</b><small>Your Business Matters</small></span>
+      </span>
+      <span class="or-brand-sep"></span>
+      <span class="or-brand-name">Venture</span>
+    </a>
+    <nav class="or-header-links">
+      <a href="/">Home</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/account.html">My Account</a>
+      <div class="or-auth" data-auth-slot></div>
+    </nav>
+  </div>
+</header>
+
+<main class="or-page">
+  <div class="or-wrap">
+    <div class="or-page-head bd-intro">
+      <div class="or-eyebrow">Discuss Your Business</div>
+      <h1>Let's Understand Your Business</h1>
+      <p>Every business has a different journey. Tell us about your business, your goals and the challenges you're facing. This will help us understand where you stand and how OneRule can support your next move.</p>
+    </div>
+
+    <div class="bd-layout">
+      <aside class="bd-progress" aria-label="Form progress">
+        <h4>Your progress</h4>
+        <div class="bd-pct"><span data-progress-pct>0</span>%</div>
+        <div class="bd-bar"><i data-progress-bar></i></div>
+        <ol class="bd-steps">
+          <li data-step="a"><a href="#section-a"><span class="bd-dot">A</span><span>Business Overview<small>Who you are</small></span></a></li>
+          <li data-step="b"><a href="#section-b"><span class="bd-dot">B</span><span>Stage &amp; Operations<small>Where you stand</small></span></a></li>
+          <li data-step="c"><a href="#section-c"><span class="bd-dot">C</span><span>Goals &amp; Challenges<small>What you need</small></span></a></li>
+          <li data-step="d"><a href="#section-d"><span class="bd-dot">D</span><span>Additional Information<small>Anything else</small></span></a></li>
+        </ol>
+        <div class="bd-contact">Submitting as<b data-user="name"></b><span data-user="email"></span></div>
+      </aside>
+
+      <form class="bd-form" id="discovery-form" novalidate>
+
+        <!-- Section A -->
+        <section class="bd-section" id="section-a" data-section="a">
+          <div class="bd-section-head"><span class="bd-letter">A</span><div><h2>Business Overview</h2><p>Tell us what your business is and where it operates.</p></div></div>
+          <div class="bd-fields">
+            <div class="or-field" data-field="businessName">
+              <label for="businessName" class="bd-q">Business / Startup Name <span class="req">*</span></label>
+              <div class="or-input"><input id="businessName" name="businessName" type="text" maxlength="120" autocomplete="organization" placeholder="e.g. GreenLeaf Foods" /></div><div class="or-err"></div>
+            </div>
+            <div class="or-field" data-field="offering">
+              <label for="offering" class="bd-q">What product or service does your business offer? <span class="req">*</span></label>
+              <div class="or-input"><textarea id="offering" name="offering" maxlength="2000" placeholder="Describe your product or service and the problem it solves."></textarea></div><div class="or-err"></div>
+            </div>
+            <div class="or-field" data-field="industry">
+              <label for="industry" class="bd-q">Which industry does your business belong to? <span class="req">*</span></label>
+              <div class="or-input"><select id="industry" name="industry" required><option value="" disabled selected>Select your industry</option><option value="Food &amp; Beverage">Food &amp; Beverage</option><option value="FMCG">FMCG</option><option value="Manufacturing">Manufacturing</option><option value="Retail">Retail</option><option value="E-commerce / D2C">E-commerce / D2C</option><option value="Fashion &amp; Apparel">Fashion &amp; Apparel</option><option value="Technology">Technology</option><option value="Healthcare">Healthcare</option><option value="Education">Education</option><option value="Agriculture">Agriculture</option><option value="Professional Services">Professional Services</option><option value="Other">Other</option></select></div><div class="or-err"></div>
+            </div>
+            <div>
+              <span id="q-location" class="bd-q">Where is your business located? <span class="req">*</span></span>
+              <div class="bd-row">
+                <div class="or-field" data-field="city"><label class="bd-sub" for="city">City</label><div class="or-input"><input id="city" name="city" type="text" maxlength="80" autocomplete="address-level2" placeholder="City" /></div><div class="or-err"></div></div>
+                <div class="or-field" data-field="state"><label class="bd-sub" for="state">State</label><div class="or-input"><input id="state" name="state" type="text" maxlength="80" autocomplete="address-level1" placeholder="State" /></div><div class="or-err"></div></div>
+                <div class="or-field" data-field="country"><label class="bd-sub" for="country">Country</label><div class="or-input"><input id="country" name="country" type="text" maxlength="80" autocomplete="country-name" value="India" /></div><div class="or-err"></div></div>
+              </div>
+            </div>
+            <div class="or-field" data-field="onlinePresence">
+              <span id="q-onlinePresence" class="bd-q">Do you have a website or social media page?</span>
+              <div class="bd-pills" role="radiogroup" aria-labelledby="q-onlinePresence"><label class="bd-pill"><input type="radio" name="onlinePresence" value="Yes"><span>Yes</span></label><label class="bd-pill"><input type="radio" name="onlinePresence" value="No"><span>No</span></label></div><div class="or-err"></div>
+            </div>
+            <div class="or-field bd-hidden" data-field="onlineLink">
+              <label for="onlineLink" class="bd-q">If yes, provide your website or social media link. <span class="opt">(Optional)</span></label>
+              <div class="or-input"><input id="onlineLink" name="onlineLink" type="url" maxlength="300" inputmode="url" placeholder="www.yourbusiness.com or instagram.com/yourbrand" /></div><div class="or-err"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section B -->
+        <section class="bd-section" id="section-b" data-section="b">
+          <div class="bd-section-head"><span class="bd-letter">B</span><div><h2>Business Stage and Operations</h2><p>Help us understand where your business stands today.</p></div></div>
+          <div class="bd-fields">
+            <div class="or-field" data-field="stage"><span id="q-stage" class="bd-q">What stage is your business currently in? <span class="req">*</span></span><div class="bd-pills" role="radiogroup" aria-labelledby="q-stage"><label class="bd-pill"><input type="radio" name="stage" value="Idea stage"><span>Idea stage</span></label><label class="bd-pill"><input type="radio" name="stage" value="Research &amp; validation"><span>Research &amp; validation</span></label><label class="bd-pill"><input type="radio" name="stage" value="MVP / Product development"><span>MVP / Product development</span></label><label class="bd-pill"><input type="radio" name="stage" value="Recently launched"><span>Recently launched</span></label><label class="bd-pill"><input type="radio" name="stage" value="Early-stage business"><span>Early-stage business</span></label><label class="bd-pill"><input type="radio" name="stage" value="Established business"><span>Established business</span></label><label class="bd-pill"><input type="radio" name="stage" value="Expanding business"><span>Expanding business</span></label></div><div class="or-err"></div></div>
+            <div class="or-field" data-field="operatingDuration"><span id="q-operatingDuration" class="bd-q">How long has your business been operating?</span><div class="bd-pills" role="radiogroup" aria-labelledby="q-operatingDuration"><label class="bd-pill"><input type="radio" name="operatingDuration" value="Not started yet"><span>Not started yet</span></label><label class="bd-pill"><input type="radio" name="operatingDuration" value="Less than 1 year"><span>Less than 1 year</span></label><label class="bd-pill"><input type="radio" name="operatingDuration" value="1–3 years"><span>1–3 years</span></label><label class="bd-pill"><input type="radio" name="operatingDuration" value="3–5 years"><span>3–5 years</span></label><label class="bd-pill"><input type="radio" name="operatingDuration" value="More than 5 years"><span>More than 5 years</span></label></div><div class="or-err"></div></div>
+            <div class="or-field" data-field="customerType"><span id="q-customerType" class="bd-q">Who are your primary customers?</span><div class="bd-pills" role="radiogroup" aria-labelledby="q-customerType"><label class="bd-pill"><input type="radio" name="customerType" value="Individual consumers (B2C)"><span>Individual consumers (B2C)</span></label><label class="bd-pill"><input type="radio" name="customerType" value="Other businesses (B2B)"><span>Other businesses (B2B)</span></label><label class="bd-pill"><input type="radio" name="customerType" value="Both B2B and B2C"><span>Both B2B and B2C</span></label><label class="bd-pill"><input type="radio" name="customerType" value="Not decided yet"><span>Not decided yet</span></label></div><div class="or-err"></div></div>
+            <div class="or-field" data-field="marketReach"><span id="q-marketReach" class="bd-q">Where do you currently sell or plan to sell?</span><div class="bd-pills" role="radiogroup" aria-labelledby="q-marketReach"><label class="bd-pill"><input type="radio" name="marketReach" value="Local market"><span>Local market</span></label><label class="bd-pill"><input type="radio" name="marketReach" value="City / Regional market"><span>City / Regional market</span></label><label class="bd-pill"><input type="radio" name="marketReach" value="Multiple states"><span>Multiple states</span></label><label class="bd-pill"><input type="radio" name="marketReach" value="Pan India"><span>Pan India</span></label><label class="bd-pill"><input type="radio" name="marketReach" value="International market"><span>International market</span></label><label class="bd-pill"><input type="radio" name="marketReach" value="Not decided yet"><span>Not decided yet</span></label></div><div class="or-err"></div></div>
+            <div class="or-field" data-field="payingCustomers"><span id="q-payingCustomers" class="bd-q">Do you currently have paying customers?</span><div class="bd-pills" role="radiogroup" aria-labelledby="q-payingCustomers"><label class="bd-pill"><input type="radio" name="payingCustomers" value="Yes"><span>Yes</span></label><label class="bd-pill"><input type="radio" name="payingCustomers" value="No"><span>No</span></label><label class="bd-pill"><input type="radio" name="payingCustomers" value="Not launched yet"><span>Not launched yet</span></label></div><div class="or-err"></div></div>
+          </div>
+        </section>
+
+        <!-- Section C -->
+        <section class="bd-section" id="section-c" data-section="c">
+          <div class="bd-section-head"><span class="bd-letter">C</span><div><h2>Business Goals and Challenges</h2><p>Select all that apply.</p></div></div>
+          <div class="bd-fields">
+            <div class="or-field" data-field="objectives"><span id="q-objectives" class="bd-q">What is your primary objective right now?</span><span class="bd-sub">Select one or more options.</span><div class="bd-checks" role="group" aria-labelledby="q-objectives"><label class="bd-check"><input type="checkbox" name="objectives" value="Find the right customers"><span>Find the right customers.</span></label><label class="bd-check"><input type="checkbox" name="objectives" value="Validate product-market fit"><span>Validate product-market fit.</span></label><label class="bd-check"><input type="checkbox" name="objectives" value="Understand market demand"><span>Understand market demand.</span></label><label class="bd-check"><input type="checkbox" name="objectives" value="Research competitors"><span>Research competitors.</span></label><label class="bd-check"><input type="checkbox" name="objectives" value="Develop pricing strategy"><span>Develop pricing strategy.</span></label><label class="bd-check"><input type="checkbox" name="objectives" value="Improve sales and revenue"><span>Improve sales and revenue.</span></label><label class="bd-check"><input type="checkbox" name="objectives" value="Build distribution channels"><span>Build distribution channels.</span></label><label class="bd-check"><input type="checkbox" name="objectives" value="Improve marketing and branding"><span>Improve marketing and branding.</span></label><label class="bd-check"><input type="checkbox" name="objectives" value="Expand into new markets"><span>Expand into new markets.</span></label><label class="bd-check"><input type="checkbox" name="objectives" value="Improve business operations"><span>Improve business operations.</span></label><label class="bd-check"><input type="checkbox" name="objectives" value="Other"><span>Other.</span></label></div><div class="or-err"></div></div>
+            <div class="or-field" data-field="challenge">
+              <label for="challenge" class="bd-q">What is the biggest challenge your business is currently facing?</label>
+              <div class="or-input"><textarea id="challenge" name="challenge" maxlength="3000" placeholder="e.g. We get interest but struggle to convert enquiries into paying customers."></textarea></div><div class="or-err"></div>
+            </div>
+            <div class="or-field" data-field="support"><span id="q-support" class="bd-q">What kind of support are you looking for from OneRule?</span><span class="bd-sub">Select one or more options.</span><div class="bd-checks" role="group" aria-labelledby="q-support"><label class="bd-check"><input type="checkbox" name="support" value="Business strategy and planning"><span>Business strategy and planning.</span></label><label class="bd-check"><input type="checkbox" name="support" value="Product-market fit analysis"><span>Product-market fit analysis.</span></label><label class="bd-check"><input type="checkbox" name="support" value="Customer and market research"><span>Customer and market research.</span></label><label class="bd-check"><input type="checkbox" name="support" value="Industry and competitor analysis"><span>Industry and competitor analysis.</span></label><label class="bd-check"><input type="checkbox" name="support" value="Business growth strategy"><span>Business growth strategy.</span></label><label class="bd-check"><input type="checkbox" name="support" value="Sales and distribution strategy"><span>Sales and distribution strategy.</span></label><label class="bd-check"><input type="checkbox" name="support" value="Operational improvement"><span>Operational improvement.</span></label><label class="bd-check"><input type="checkbox" name="support" value="Business health assessment"><span>Business health assessment.</span></label><label class="bd-check"><input type="checkbox" name="support" value="I am not sure yet. I need guidance"><span>I am not sure yet. I need guidance.</span></label></div><div class="or-err"></div></div>
+          </div>
+        </section>
+
+        <!-- Section D -->
+        <section class="bd-section" id="section-d" data-section="d">
+          <div class="bd-section-head"><span class="bd-letter">D</span><div><h2>Additional Information</h2><p>Share your goals and anything else that helps us prepare.</p></div></div>
+          <div class="bd-fields">
+            <div class="or-field" data-field="goals">
+              <label for="goals" class="bd-q">What would you like to achieve in the next 6–12 months?</label>
+              <div class="or-input"><textarea id="goals" name="goals" maxlength="3000" placeholder="e.g. Reach 200 paying customers and launch in two new cities."></textarea></div><div class="or-err"></div>
+            </div>
+            <div class="or-field" data-field="additionalInfo">
+              <label for="additionalInfo" class="bd-q">Is there anything else you would like our team to know? <span class="opt">(Optional)</span></label>
+              <div class="or-input"><textarea id="additionalInfo" name="additionalInfo" maxlength="3000" placeholder="Anything else that would help us understand your business."></textarea></div><div class="or-err"></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="bd-submit">
+          <div class="or-alert" role="alert" aria-live="polite"></div>
+          <button type="submit" class="or-btn or-btn-primary">Submit Business Information <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="bd-privacy"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Your information is shared only with the OneRule team and is used solely to understand and support your business. Fields marked * are required.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="/assets/auth.js" defer></script>
+<script src="/assets/discover.js" defer></script>
+</body>
+</html>

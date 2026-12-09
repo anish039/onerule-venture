@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Business Enquiry | OneRule Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/auth.css" />
+<link rel="stylesheet" href="/assets/enquiry.css" />
+</head>
+<body class="or-app" data-protected>
+
+<header class="or-header">
+  <div class="or-wrap">
+    <a href="/" class="or-brand" aria-label="OneRule Venture home">
+      <span class="or-logo">
+        <svg viewBox="0 0 118 84" fill="none"><path d="M18 34a41 33 0 0 1 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M28 34a31 24 0 0 1 62 0" stroke="#1590d4" stroke-width="4"/><path d="M18 52a41 31 0 0 0 82 0" stroke="#0d1b56" stroke-width="7"/><path d="M30 56a29 20 0 0 0 58 0" stroke="#1590d4" stroke-width="3.5"/></svg>
+        <span class="or-logo-text"><b>ONE RULE</b><small>Your Business Matters</small></span>
+      </span>
+      <span class="or-brand-sep"></span>
+      <span class="or-brand-name">Venture</span>
+    </a>
+    <nav class="or-header-links">
+      <a href="/">Home</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/account.html">My Account</a>
+      <div class="or-auth" data-auth-slot></div>
+    </nav>
+  </div>
+</header>
+
+<main class="or-page">
+  <div class="or-wrap">
+
+    <!-- Loading / error state -->
+    <div class="bd-state" data-state="loading"><p>Loading your enquiry…</p></div>
+    <div class="bd-state" data-state="error" hidden>
+      <h1>Enquiry not found</h1>
+      <p data-error-text>We couldn't find this enquiry on your account.</p>
+      <a href="/dashboard.html" class="or-btn or-btn-primary">Return to Dashboard</a>
+    </div>
+
+    <div data-state="ready" hidden>
+      <!-- Confirmation (shown right after submitting) -->
+      <section class="bd-thanks" data-thanks hidden>
+        <div class="bd-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h1>Thank You for Sharing Your Business With OneRule!</h1>
+        <div class="bd-msg">
+          <p>We've successfully received your business information.</p>
+          <p>Our team will carefully review your requirements to understand your business, its current challenges and the opportunities ahead.</p>
+          <p>We will get in touch with you soon to discuss how OneRule can help you take the next step.</p>
+          <p>Every successful business starts with the right direction. Let's find yours.</p>
+        </div>
+        <div class="bd-meta">
+          <div><small>Enquiry Reference ID</small><b data-e="referenceId"></b></div>
+          <div><small>Submission date</small><b data-e="submittedDate"></b></div>
+          <div><small>Status</small><b><span class="bd-status" data-e="statusLabel"></span></b></div>
+        </div>
+        <div class="or-actions">
+          <a href="/dashboard.html" class="or-btn or-btn-primary">Return to Dashboard <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#submitted-info" class="or-btn or-btn-outline">View submitted information</a>
+        </div>
+      </section>
+
+      <!-- Standard heading (when viewing later from the dashboard) -->
+      <div class="or-page-head" data-viewhead hidden>
+        <div class="or-eyebrow">Discuss Your Business</div>
+        <h1>Your Business Enquiry</h1>
+        <p>Reference <b data-e="referenceId"></b> · Submitted <span data-e="submittedDate"></span> · <span class="bd-status" data-e="statusLabel"></span></p>
+      </div>
+
+      <!-- Submitted information (read-only) -->
+      <div class="bd-view" id="submitted-info">
+        <section class="bd-section">
+          <div class="bd-section-head"><span class="bd-letter">A</span><div><h2>Business Overview</h2></div></div>
+          <dl class="bd-dl">
+            <dt>Business / Startup Name</dt><dd data-e="businessName"></dd>
+            <dt>Product or service offered</dt><dd data-e="offering"></dd>
+            <dt>Industry</dt><dd data-e="industry"></dd>
+            <dt>Location</dt><dd data-e="location"></dd>
+            <dt>Website or social media page</dt><dd data-e="onlinePresence"></dd>
+            <dt>Website / social media link</dt><dd data-e="onlineLink"></dd>
+          </dl>
+        </section>
+        <section class="bd-section">
+          <div class="bd-section-head"><span class="bd-letter">B</span><div><h2>Business Stage and Operations</h2></div></div>
+          <dl class="bd-dl">
+            <dt>Current stage</dt><dd data-e="stage"></dd>
+            <dt>Operating for</dt><dd data-e="operatingDuration"></dd>
+            <dt>Primary customers</dt><dd data-e="customerType"></dd>
+            <dt>Where you sell / plan to sell</dt><dd data-e="marketReach"></dd>
+            <dt>Paying customers</dt><dd data-e="payingCustomers"></dd>
+          </dl>
+        </section>
+        <section class="bd-section">
+          <div class="bd-section-head"><span class="bd-letter">C</span><div><h2>Business Goals and Challenges</h2></div></div>
+          <dl class="bd-dl">
+            <dt>Primary objectives</dt><dd data-e="objectives"></dd>
+            <dt>Biggest challenge</dt><dd data-e="challenge"></dd>
+            <dt>Support needed from OneRule</dt><dd data-e="support"></dd>
+          </dl>
+        </section>
+        <section class="bd-section">
+          <div class="bd-section-head"><span class="bd-letter">D</span><div><h2>Additional Information</h2></div></div>
+          <dl class="bd-dl">
+            <dt>Goals for the next 6–12 months</dt><dd data-e="goals"></dd>
+            <dt>Anything else</dt><dd data-e="additionalInfo"></dd>
+          </dl>
+        </section>
+        <section class="bd-section">
+          <div class="bd-section-head"><span class="bd-letter"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1590d4" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><div><h2>Contact Details</h2><p>Taken from your OneRule account.</p></div></div>
+          <dl class="bd-dl">
+            <dt>Name</dt><dd data-e="contactName"></dd>
+            <dt>Email</dt><dd data-e="contactEmail"></dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/assets/auth.js" defer></script>
+<script src="/assets/enquiry.js" defer></script>
+</body>
+</html>

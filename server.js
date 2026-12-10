@@ -344,6 +344,13 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const p = url.pathname;
 
+    // One address for search engines: send www.oneruleventure.com to oneruleventure.com.
+    const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase().replace(/:\d+$/, '');
+    if (host === 'www.oneruleventure.com') {
+      res.writeHead(301, { Location: 'https://oneruleventure.com' + req.url });
+      return res.end();
+    }
+
     if (p.startsWith('/api/')) {
       if (req.method === 'GET' && p === '/api/me') return handleMe(req, res);
 

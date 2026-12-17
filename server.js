@@ -64,6 +64,8 @@ const q = {
 };
 const enquiries = require('./enquiries');
 const enquiryQueries = enquiries.init(db);
+const admin = require('./admin');
+const adminQueries = admin.init(db);
 
 q.deleteExpired.run(Date.now());
 setInterval(() => q.deleteExpired.run(Date.now()), 60 * 60 * 1000).unref();
@@ -261,6 +263,9 @@ const PAGES = {
   '/assets/discover.js': { file: 'assets/discover.js' },
   '/assets/enquiry.js': { file: 'assets/enquiry.js' },
   '/assets/dashboard.js': { file: 'assets/dashboard.js' },
+  '/admin': { file: 'admin.html', protected: true, admin: true },
+  '/admin.html': { file: 'admin.html', protected: true, admin: true },
+  '/assets/admin.js': { file: 'assets/admin.js' },
   '/robots.txt': { file: 'robots.txt' },
   '/sitemap.xml': { file: 'sitemap.xml' },
   '/favicon.png': { file: 'favicon.png' },
@@ -338,6 +343,7 @@ function handleMe(req, res) {
 /* Router                                                              */
 /* ------------------------------------------------------------------ */
 const enquiryHandlers = enquiries.createHandlers(enquiryQueries, { json, readJson, rateLimited });
+const adminHandlers = admin.createHandlers(adminQueries, { json, readJson, enquiries });
 
 const server = http.createServer(async (req, res) => {
   try {
@@ -353,6 +359,20 @@ const server = http.createServer(async (req, res) => {
 
     if (p.startsWith('/api/')) {
       if (req.method === 'GET' && p === '/api/me') return handleMe(req, res);
+
+      // Admin — only the site owner's account; everyone else gets the same 404 as an unknown address.
+      if (p === '/api/admin' || p.startsWith('/api/admin/')) {
+        const user = currentUser(req);
+        if (!admin.isAdmin(user)) return json(res, 404, { error: 'Not found.' });
+        if (req.method === 'GET' && p === '/api/admin/overview') return adminHandlers.overview(res);
+        const m = /^\/api\/admin\/enquiries\/([^/]+)(\/status)?$/.exec(p);
+        if (m && req.method === 'GET' && !m[2]) return adminHandlers.enquiry(decodeURIComponent(m[1]), res);
+        if (m && req.method === 'POST' && m[2]) {
+          if (!sameOrigin(req)) return json(res, 403, { error: 'Request blocked.' });
+          return await adminHandlers.updateStatus(decodeURIComponent(m[1]), req, res);
+        }
+        return json(res, 404, { error: 'Not found.' });
+      }
 
       // Business Discovery enquiries — authenticated users only, always scoped to their own records.
       if (p === '/api/enquiries' || p.startsWith('/api/enquiries/')) {
@@ -382,6 +402,7 @@ const server = http.createServer(async (req, res) => {
     if (page.protected) {
       const user = currentUser(req);
       if (!user) return redirect(res, `/login.html?next=${encodeURIComponent(p + url.search)}`);
+      if (page.admin && !admin.isAdmin(user)) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain' });
       // Already submitted? Show the existing enquiry instead of a blank form (prevents accidental duplicates).
       if (page.discovery && !enquiries.ALLOW_MULTIPLE) {
         const existing = enquiryQueries.latestRef.get(user.id);

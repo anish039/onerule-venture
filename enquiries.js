@@ -265,4 +265,4 @@ function createHandlers(q, { json, readJson, rateLimited }) {
   return { list, get, create };
 }
 
-module.exports = { init, createHandlers, OPTIONS, STATUSES, ALLOW_MULTIPLE };
+module.exports = { init, createHandlers, toPublic, OPTIONS, STATUSES, ALLOW_MULTIPLE };
